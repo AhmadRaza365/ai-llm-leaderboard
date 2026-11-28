@@ -1,8 +1,23 @@
+import JsonLd from "@/components/JsonLd"
 import { SITE_DATA } from "@/data/SiteData"
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema"
+
+const privacyPageJsonLd = graph(
+  webPageSchema({
+    path: "/privacy-policy",
+    name: "Privacy Policy",
+    description: `How ${SITE_DATA.name} collects, uses and safeguards personal data.`,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Privacy Policy", path: "/privacy-policy" },
+  ])
+)
 
 function PrivcyPage() {
   return (
     <main className="container mx-auto px-5 py-24 lg:px-6">
+      <JsonLd data={privacyPageJsonLd} />
       <article className="prose prose-slate lg:prose-xl prose-headings:text-foreground prose-p:text-foreground prose-a:text-primary prose-li:text-foreground">
         <h1>Privacy Policy</h1>
         <p>Last Updated: May 09, 2026</p>

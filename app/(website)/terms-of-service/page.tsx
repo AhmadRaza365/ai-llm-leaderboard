@@ -1,8 +1,23 @@
+import JsonLd from "@/components/JsonLd"
 import { SITE_DATA } from "@/data/SiteData"
+import { breadcrumbSchema, graph, webPageSchema } from "@/lib/schema"
+
+const termsPageJsonLd = graph(
+  webPageSchema({
+    path: "/terms-of-service",
+    name: "Terms of Service",
+    description: `The terms that govern use of ${SITE_DATA.name}.`,
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Terms of Service", path: "/terms-of-service" },
+  ])
+)
 
 function TermsService() {
   return (
     <main className="container mx-auto px-5 py-24 lg:px-6">
+      <JsonLd data={termsPageJsonLd} />
       <article className="prose prose-slate lg:prose-xl prose-headings:text-foreground prose-p:text-foreground prose-a:text-primary prose-li:text-foreground">
         <h1>Terms of Service</h1>
         <p>Last Updated: May 09, 2026</p>

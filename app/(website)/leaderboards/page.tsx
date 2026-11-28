@@ -1,30 +1,83 @@
 import BrowseCategories from "@/components/rankings/BrowseCategories"
+import JsonLd from "@/components/JsonLd"
 import { SITE_DATA } from "@/data/SiteData"
 import { Box, Sparkles, Languages, Code, Globe } from "lucide-react"
+import {
+  breadcrumbSchema,
+  graph,
+  itemListSchema,
+  webPageSchema,
+} from "@/lib/schema"
 import { Metadata } from "next"
 
+const pageTitle =
+  "LLM Leaderboards 2026 | Browse All AI Model Rankings by Use Case, Language & More"
+const pageDescription =
+  "Explore all LLM leaderboards in one place. Real-time rankings by use case (coding, science, legal), language (Arabic, English), programming languages (Python, JavaScript), top usage, new models & general performance. Updated daily."
+
+const leaderBoardLinks = [
+  {
+    title: "LLMs Ranking by Use Case",
+    href: "/leaderboards/use-cases",
+  },
+  {
+    title: "LLM Rankings by Language",
+    href: "/leaderboards/natural-languages",
+  },
+  {
+    title: "Best LLMs for Programming Languages",
+    href: "/leaderboards/programming-languages",
+  },
+  {
+    title: "Ranking by Top Usage",
+    href: "/leaderboards/top-usage",
+  },
+  {
+    title: "Top Models in General Category",
+    href: "/leaderboards/general",
+  },
+]
+
+const leaderBoardsPageJsonLd = graph(
+  webPageSchema({
+    path: "/leaderboards",
+    name: pageTitle,
+    description: pageDescription,
+    type: "CollectionPage",
+  }),
+  breadcrumbSchema([
+    { name: "Home", path: "/" },
+    { name: "Leaderboards", path: "/leaderboards" },
+  ]),
+  itemListSchema({
+    id: `${SITE_DATA.siteURL}/leaderboards#list`,
+    name: "All LLM leaderboards",
+    description: pageDescription,
+    items: leaderBoardLinks.map((board) => ({ name: board.title })),
+  })
+)
+
 export const metadata: Metadata = {
-  title:
-    "LLM Leaderboards 2026 | Browse All AI Model Rankings by Use Case, Language & More",
-  description:
-    "Explore all LLM leaderboards in one place. Real-time rankings by use case (coding, science, legal), language (Arabic, English), programming languages (Python, JavaScript), top usage, new models & general performance. Updated daily.",
+  title: pageTitle,
+  description: pageDescription,
   robots: "index, follow",
+  alternates: {
+    canonical: "/leaderboards",
+  },
   openGraph: {
     images: "/images/leaderboards-social-image.jpg",
     type: "website",
-    title: `LLM Leaderboards 2026 | Browse All AI Model Rankings by Use Case, Language & More`,
+    title: pageTitle,
     siteName: SITE_DATA.name,
     locale: "en_US",
-    description:
-      "Explore all LLM leaderboards in one place. Real-time rankings by use case (coding, science, legal), language (Arabic, English), programming languages (Python, JavaScript), top usage, new models & general performance. Updated daily.",
+    description: pageDescription,
     url: `${SITE_DATA.siteURL}/leaderboards`,
   },
   twitter: {
     card: "summary",
     creator: SITE_DATA.author,
-    title: `LLM Leaderboards 2026 | Browse All AI Model Rankings by Use Case, Language & More`,
-    description:
-      "Explore all LLM leaderboards in one place. Real-time rankings by use case (coding, science, legal), language (Arabic, English), programming languages (Python, JavaScript), top usage, new models & general performance. Updated daily.",
+    title: pageTitle,
+    description: pageDescription,
     creatorId: SITE_DATA.socialHandle,
     images: "/images/leaderboards-social-image.jpg",
     site: SITE_DATA.name,
@@ -77,6 +130,7 @@ function LeaderBoardsPage() {
 
   return (
     <main className="py-16">
+      <JsonLd data={leaderBoardsPageJsonLd} />
       <section className="mx-auto flex max-w-7xl flex-col px-6 py-12 sm:py-14">
         <h1 className="font-satoshi text-center text-4xl font-semibold tracking-tight sm:text-5xl">
           All LLM Leaderboards

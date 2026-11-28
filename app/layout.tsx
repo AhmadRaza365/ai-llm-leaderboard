@@ -6,6 +6,13 @@ import { TooltipProvider } from "@/components/ui/tooltip"
 import { Metadata } from "next"
 import { SITE_DATA } from "@/data/SiteData"
 import { GoogleAnalytics } from "@next/third-parties/google"
+import JsonLd from "@/components/JsonLd"
+import {
+  graph,
+  organizationSchema,
+  personSchema,
+  websiteSchema,
+} from "@/lib/schema"
 
 const interHeading = Inter({ subsets: ["latin"], variable: "--font-heading" })
 
@@ -70,6 +77,9 @@ export default function RootLayout({
       )}
     >
       <body>
+        <JsonLd
+          data={graph(organizationSchema(), personSchema(), websiteSchema())}
+        />
         <ThemeProvider>
           <TooltipProvider>{children}</TooltipProvider>
           <GoogleAnalytics gaId="G-7ML40N8CS4" />
