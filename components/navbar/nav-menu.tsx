@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/navigation-menu"
 
 import { CATEGORIES } from "@/data/Categories"
+import { leaderboardHref } from "@/lib/leaderboardSlug"
 import ListItem from "../ui/ListItem"
 import Link from "next/link"
 
@@ -25,7 +26,7 @@ export const NavMenu = (props: ComponentProps<typeof NavigationMenu>) => (
               return (
                 <ListItem
                   key={`nav-menu-categories-${index}`}
-                  href={`/leaderboards/${category.slug}`}
+                  href={leaderboardHref(category.slug)}
                   title={category.name}
                 >
                   {category.name}

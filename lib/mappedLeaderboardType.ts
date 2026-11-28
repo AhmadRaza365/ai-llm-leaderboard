@@ -3,11 +3,24 @@ import {
   NATURAL_LANGUAGES,
   PROGRAMMING_LANGUAGES,
 } from "@/data/Categories"
+import { toCanonicalSlug, toRankingKeyword } from "@/lib/leaderboardSlug"
 
+type Option = { name: string; slug: string }
+
+const findOption = (options: Option[], canonicalSlug: string) =>
+  options.find((option) => toCanonicalSlug(option.slug) === canonicalSlug)
+
+/**
+ * Resolves any spelling of a board URL to the ranking it should show.
+ *
+ * Matching happens on canonical slugs, so `/leaderboards/cpp` and
+ * `/leaderboards/C++` resolve to the same board instead of one of them quietly
+ * querying a ranking type that does not exist and rendering an empty page.
+ */
 export const getLeaderboardType = (slug: string) => {
-  const formattedSlug = (slug || "").trim().toLowerCase()
+  const canonicalSlug = toCanonicalSlug(slug)
 
-  if (formattedSlug === "use-cases") {
+  if (canonicalSlug === "use-cases") {
     return {
       boardType: "use-case",
       keyword: "academia",
@@ -15,7 +28,7 @@ export const getLeaderboardType = (slug: string) => {
     }
   }
 
-  if (formattedSlug === "natural-languages") {
+  if (canonicalSlug === "natural-languages") {
     return {
       boardType: "natural-languages",
       keyword: "english",
@@ -23,7 +36,7 @@ export const getLeaderboardType = (slug: string) => {
     }
   }
 
-  if (formattedSlug === "programming-languages") {
+  if (canonicalSlug === "programming-languages") {
     return {
       boardType: "programming-languages",
       keyword: "javascript",
@@ -31,7 +44,7 @@ export const getLeaderboardType = (slug: string) => {
     }
   }
 
-  if (formattedSlug === "top-usage" || formattedSlug === "general") {
+  if (canonicalSlug === "top-usage" || canonicalSlug === "general") {
     return {
       boardType: "top-usage",
       keyword: "top-usage",
@@ -39,43 +52,39 @@ export const getLeaderboardType = (slug: string) => {
     }
   }
 
-  const categoryOption = CATEGORIES.find(
-    (cat) => cat.slug.toLowerCase() === formattedSlug
-  )
+  const categoryOption = findOption(CATEGORIES, canonicalSlug)
 
   if (categoryOption) {
     return {
       boardType: "use-case",
-      keyword: formattedSlug,
+      keyword: toRankingKeyword(categoryOption.slug),
       optionName: categoryOption.name,
     }
   }
-  const naturalLanguage = NATURAL_LANGUAGES.find(
-    (cat) => cat.slug.toLowerCase() === formattedSlug
-  )
+
+  const naturalLanguage = findOption(NATURAL_LANGUAGES, canonicalSlug)
 
   if (naturalLanguage) {
     return {
       boardType: "natural-languages",
-      keyword: formattedSlug,
+      keyword: toRankingKeyword(naturalLanguage.slug),
       optionName: naturalLanguage.name,
     }
   }
-  const programmingLanguage = PROGRAMMING_LANGUAGES.find(
-    (cat) => cat.slug.toLowerCase() === formattedSlug
-  )
+
+  const programmingLanguage = findOption(PROGRAMMING_LANGUAGES, canonicalSlug)
 
   if (programmingLanguage) {
     return {
       boardType: "programming-languages",
-      keyword: formattedSlug,
+      keyword: toRankingKeyword(programmingLanguage.slug),
       optionName: programmingLanguage.name,
     }
   }
 
   return {
     boardType: "use-case",
-    keyword: formattedSlug,
-    optionName: formattedSlug,
+    keyword: canonicalSlug,
+    optionName: canonicalSlug,
   }
 }

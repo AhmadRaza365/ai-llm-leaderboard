@@ -1,3 +1,10 @@
+import {
+  CATEGORIES,
+  NATURAL_LANGUAGES,
+  PROGRAMMING_LANGUAGES,
+} from "@/data/Categories"
+import { toCanonicalSlug } from "@/lib/leaderboardSlug"
+
 export const PagesMetaData = {
   "use-cases": {
     meta: {
@@ -1031,36 +1038,8 @@ export const PagesMetaData = {
     description:
       "Find the strongest AI models for modern C++, game engines, embedded systems, and high-performance applications.",
   },
-  "c++": {
-    meta: {
-      title: "Best LLMs for C++ 2026 | C++ AI Coding Leaderboard",
-      description:
-        "Top LLMs for C++ development including performance optimization, game development, and systems programming.",
-      metaImage: {
-        heading: "Best LLMs for C++",
-        subHeading: "C++ Performance",
-      },
-    },
-    heading: "Best LLMs for C++",
-    description:
-      "Find the strongest AI models for modern C++, game engines, embedded systems, and high-performance applications.",
-  },
 
   csharp: {
-    meta: {
-      title: "Best LLMs for C# 2026 | C# .NET AI Leaderboard",
-      description:
-        "Real-time rankings of the best LLMs for C# and .NET development, Unity game development, and enterprise software.",
-      metaImage: {
-        heading: "Best LLMs for C#",
-        subHeading: "C# & .NET Development",
-      },
-    },
-    heading: "Best LLMs for C#",
-    description:
-      "Discover the best AI coding assistants for C#, ASP.NET, Unity, and Windows application development.",
-  },
-  "c#": {
     meta: {
       title: "Best LLMs for C# 2026 | C# .NET AI Leaderboard",
       description:
@@ -1179,6 +1158,42 @@ export const PagesMetaData = {
   },
 }
 
+const ALL_BOARDS = [
+  ...CATEGORIES,
+  ...NATURAL_LANGUAGES,
+  ...PROGRAMMING_LANGUAGES,
+]
+
+/**
+ * Boards that exist in `data/Categories.ts` but have no hand written metadata
+ * yet still need a title and description. Returning null here used to crash the
+ * board page with a 500 for every one of them.
+ */
+const buildFallbackMeta = (canonicalSlug: string) => {
+  const name =
+    ALL_BOARDS.find((board) => toCanonicalSlug(board.slug) === canonicalSlug)
+      ?.name ?? canonicalSlug
+
+  return {
+    meta: {
+      title: `Best LLMs for ${name} 2026 | AI Model Rankings`,
+      description: `Real-time ranking of the best LLMs for ${name}. Compare the top AI models with transparent benchmarks and community votes, updated daily.`,
+      metaImage: {
+        heading: `Best LLMs for ${name}`,
+        subHeading: "Real-time Rankings 2026",
+      },
+    },
+    heading: `Best LLMs for ${name}`,
+    description: `Discover the best AI models for ${name}, ranked in real time.`,
+  }
+}
+
+/** Resolves any spelling of a board slug to its metadata, never null. */
 export const getMetaDataForPageBySlug = (slug: string) => {
-  return PagesMetaData[slug.toLowerCase() as keyof typeof PagesMetaData] || null
+  const canonicalSlug = toCanonicalSlug(slug)
+
+  const entry = PagesMetaData[canonicalSlug as keyof typeof PagesMetaData]
+  if (entry) return entry
+
+  return buildFallbackMeta(canonicalSlug)
 }

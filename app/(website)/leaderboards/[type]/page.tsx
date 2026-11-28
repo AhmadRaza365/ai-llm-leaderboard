@@ -9,7 +9,9 @@ import {
 import { SITE_DATA } from "@/data/SiteData"
 import { Ranking } from "@/interfaces/Ranking"
 import { getMetaDataForPageBySlug } from "@/lib/getMetaDataForSubPages"
+import { safeDecode, toCanonicalSlug } from "@/lib/leaderboardSlug"
 import { getLeaderboardType } from "@/lib/mappedLeaderboardType"
+import { getLeaderboardSocialImage } from "@/lib/socialImage"
 import {
   breadcrumbSchema,
   graph,
@@ -17,6 +19,7 @@ import {
   webPageSchema,
 } from "@/lib/schema"
 import { Metadata } from "next"
+import { permanentRedirect } from "next/navigation"
 
 type Props = {
   params: Promise<{ type: string }>
@@ -26,24 +29,28 @@ type Props = {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const type = (await params).type
 
-  const decodedType = decodeURIComponent(type)
-  const { meta } = getMetaDataForPageBySlug(decodedType)
+  const canonicalSlug = toCanonicalSlug(type)
+  const { meta } = getMetaDataForPageBySlug(canonicalSlug)
   const { title, description } = meta
+
+  const socialImage = getLeaderboardSocialImage(canonicalSlug)
+  const url = `${SITE_DATA.siteURL}/leaderboards/${canonicalSlug}`
 
   return {
     title: title,
     robots: "index, follow",
+    // Every spelling of a board points search engines at the one canonical URL.
     alternates: {
-      canonical: `/leaderboards/${type}`,
+      canonical: `/leaderboards/${canonicalSlug}`,
     },
     openGraph: {
-      images: `/images/${type}-leaderboard-social-image.jpg`,
+      images: socialImage,
       type: "website",
       title: title,
       siteName: SITE_DATA.name,
       locale: "en_US",
       description: description,
-      url: `${SITE_DATA.siteURL}/leaderboards/${type}`,
+      url,
     },
     twitter: {
       card: "summary",
@@ -51,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: title,
       description: description,
       creatorId: SITE_DATA.socialHandle,
-      images: `/images/${type}-leaderboard-social-image.jpg`,
+      images: socialImage,
       site: SITE_DATA.name,
     },
   }
@@ -63,10 +70,17 @@ async function UseCaseLeaderBoard({
   params: Promise<{ type: string }>
 }) {
   const { type } = await params
-  const decodedType = decodeURIComponent(type)
+  const decodedType = safeDecode(type)
+  const canonicalSlug = toCanonicalSlug(decodedType)
 
-  const { keyword, boardType, optionName } = getLeaderboardType(decodedType)
-  const { meta, heading } = getMetaDataForPageBySlug(decodedType)
+  // `/leaderboards/C++`, `/leaderboards/Arabic` and friends all resolve to one
+  // URL instead of serving the same board under several addresses.
+  if (decodedType !== canonicalSlug) {
+    permanentRedirect(`/leaderboards/${canonicalSlug}`)
+  }
+
+  const { keyword, boardType, optionName } = getLeaderboardType(canonicalSlug)
+  const { meta, heading } = getMetaDataForPageBySlug(canonicalSlug)
   const { title, description } = meta
 
   const rankingsRes = await getRankingsByKeyword({
@@ -75,7 +89,7 @@ async function UseCaseLeaderBoard({
 
   const ranking: Ranking = JSON.parse(rankingsRes || "{}")
 
-  const path = `/leaderboards/${type}`
+  const path = `/leaderboards/${canonicalSlug}`
   const boardName = heading || title
   const dateModified = ranking.lastUpdated
     ? new Date(ranking.lastUpdated).toISOString()

@@ -1,15 +1,40 @@
 import { getRankingsByKeyword } from "@/actions/actions"
+import {
+  CATEGORIES,
+  NATURAL_LANGUAGES,
+  PROGRAMMING_LANGUAGES,
+} from "@/data/Categories"
 import { Ranking } from "@/interfaces/Ranking"
 import { formatDate } from "@/lib/date"
-import { PagesMetaData } from "@/lib/getMetaDataForSubPages"
+import { toCanonicalSlug } from "@/lib/leaderboardSlug"
 import { MetadataRoute } from "next"
 
 export const dynamic = "force-dynamic"
 export const fetchCache = "force-no-store"
 
+/** Landing boards that have no entry in `data/Categories.ts`. */
+const GROUP_BOARDS = [
+  "use-cases",
+  "natural-languages",
+  "programming-languages",
+  "top-usage",
+  "general",
+]
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteURL = process.env.NEXT_PUBLIC_DOMAIN_URL
-  const leaderboards = Object.keys(PagesMetaData)
+
+  // Built from the board list rather than the metadata keys, so boards that
+  // only exist in data/Categories.ts are not silently left out of the sitemap.
+  const leaderboards = [
+    ...new Set([
+      ...[...CATEGORIES, ...NATURAL_LANGUAGES, ...PROGRAMMING_LANGUAGES].map(
+        (board) => toCanonicalSlug(board.slug)
+      ),
+      ...GROUP_BOARDS,
+    ]),
+  ]
+
   const firstRankingRes = await getRankingsByKeyword({
     typeKeyword: "academia",
   })
