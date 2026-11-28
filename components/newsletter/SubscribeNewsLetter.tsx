@@ -1,7 +1,9 @@
 "use client"
 import { useEffect, useState } from "react"
+import { usePathname } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics"
 import { EmailRegex } from "@/lib/utils"
 import { getBrowserType, getOsName } from "@/lib/userAgent"
 import { subscribeNewsletter } from "@/app/(website)/newsletter/action"
@@ -9,10 +11,19 @@ import { subscribeNewsletter } from "@/app/(website)/newsletter/action"
 function SubscribeNewsLetter({
   actionText = "Subscribe",
   fieldPlaceholder = "Enter your email",
+  source,
 }: {
   actionText?: string
   fieldPlaceholder?: string
+  /**
+   * Overrides the page path used to attribute a signup. Leave it unset for a
+   * form whose own location is the useful signal; set it when two forms share a
+   * page and need telling apart.
+   */
+  source?: string
 }) {
+  const pathname = usePathname()
+  const signupSource = source ?? pathname
   const [email, setEmail] = useState("")
   const [subscriptionState, setSubscriptionState] = useState<
     "not-subscribed" | "subscribed" | "subscribing"
@@ -80,6 +91,9 @@ function SubscribeNewsLetter({
       setMessage({
         type: "success",
         text: response.message,
+      })
+      trackEvent(ANALYTICS_EVENTS.newsletterSubscribe, {
+        source: signupSource,
       })
     }
 

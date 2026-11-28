@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics"
 import { getBrowserType, getOsName } from "@/lib/userAgent"
 import {
   sendContactMessage,
@@ -114,6 +115,9 @@ function ContactForm() {
       setFeedback({
         type: "success",
         text: "Message sent successfully. We will get back to you soon.",
+      })
+      trackEvent(ANALYTICS_EVENTS.contactSubmit, {
+        source: "contact_page",
       })
       resetForm()
     } catch {

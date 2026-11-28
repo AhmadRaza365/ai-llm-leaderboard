@@ -11,8 +11,9 @@ import RankingCard from "./RankingCard"
 import { GlowingEffect } from "../ui/glowing-effect"
 import LastUpdated from "@/components/shared/LastUpdated"
 import { Ranking } from "@/interfaces/Ranking"
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics"
 import { leaderboardHref } from "@/lib/leaderboardSlug"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 type Props = {
   layout?: "standalone" | "compact"
@@ -36,6 +37,7 @@ function RankingSection({
 }: Props) {
   const { name, description: rankingDescription, lastUpdated, ranks } = details
   const router = useRouter()
+  const pathname = usePathname()
   const ranking = (ranks || []).sort((a, b) => a.position - b.position)
 
   return (
@@ -79,7 +81,12 @@ function RankingSection({
               )?.slug
 
               if (slug) {
-                router.push(leaderboardHref(slug))
+                const href = leaderboardHref(slug)
+                trackEvent(ANALYTICS_EVENTS.leaderboardSelect, {
+                  from: pathname,
+                  to: href,
+                })
+                router.push(href)
               }
             }}
             defaultValue={preSelectedOption}
