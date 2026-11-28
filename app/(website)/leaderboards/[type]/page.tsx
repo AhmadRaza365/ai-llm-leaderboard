@@ -1,5 +1,6 @@
 import { getRankingsByKeyword } from "@/actions/actions"
 import LeaderBoard from "@/components/rankings/LeaderBoard"
+import JsonLd from "@/components/JsonLd"
 import {
   CATEGORIES,
   NATURAL_LANGUAGES,
@@ -9,6 +10,12 @@ import { SITE_DATA } from "@/data/SiteData"
 import { Ranking } from "@/interfaces/Ranking"
 import { getMetaDataForPageBySlug } from "@/lib/getMetaDataForSubPages"
 import { getLeaderboardType } from "@/lib/mappedLeaderboardType"
+import {
+  breadcrumbSchema,
+  graph,
+  leaderboardItemListSchema,
+  webPageSchema,
+} from "@/lib/schema"
 import { Metadata } from "next"
 
 type Props = {
@@ -26,6 +33,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: title,
     robots: "index, follow",
+    alternates: {
+      canonical: `/leaderboards/${type}`,
+    },
     openGraph: {
       images: `/images/${type}-leaderboard-social-image.jpg`,
       type: "website",
@@ -56,7 +66,7 @@ async function UseCaseLeaderBoard({
   const decodedType = decodeURIComponent(type)
 
   const { keyword, boardType, optionName } = getLeaderboardType(decodedType)
-  const { meta } = getMetaDataForPageBySlug(decodedType)
+  const { meta, heading } = getMetaDataForPageBySlug(decodedType)
   const { title, description } = meta
 
   const rankingsRes = await getRankingsByKeyword({
@@ -65,8 +75,30 @@ async function UseCaseLeaderBoard({
 
   const ranking: Ranking = JSON.parse(rankingsRes || "{}")
 
+  const path = `/leaderboards/${type}`
+  const boardName = heading || title
+  const dateModified = ranking.lastUpdated
+    ? new Date(ranking.lastUpdated).toISOString()
+    : undefined
+
+  const leaderboardJsonLd = graph(
+    webPageSchema({
+      path,
+      name: title,
+      description,
+      dateModified,
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Leaderboards", path: "/leaderboards" },
+      { name: boardName, path },
+    ]),
+    leaderboardItemListSchema({ ranking, path })
+  )
+
   return (
     <main className="mt-20 min-h-svh px-5 py-10 lg:py-16">
+      <JsonLd data={leaderboardJsonLd} />
       <LeaderBoard
         ranking={ranking}
         preSelectedOption={optionName}

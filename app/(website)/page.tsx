@@ -2,13 +2,24 @@ import { getRankingsByKeyword } from "@/actions/actions"
 import Hero from "@/components/hero/Hero"
 import RankingSection from "@/components/rankings/RankingSection"
 import { Button } from "@/components/ui/button"
+import JsonLd from "@/components/JsonLd"
 import {
   CATEGORIES,
   NATURAL_LANGUAGES,
   PROGRAMMING_LANGUAGES,
 } from "@/data/Categories"
+import { SITE_DATA } from "@/data/SiteData"
 import { Ranking } from "@/interfaces/Ranking"
+import { graph, webPageSchema } from "@/lib/schema"
 import Link from "next/link"
+
+const homePageJsonLd = graph(
+  webPageSchema({
+    path: "/",
+    name: SITE_DATA.title,
+    description: SITE_DATA.description,
+  })
+)
 
 export default async function Page() {
   const categoryRankingsRes = await getRankingsByKeyword({
@@ -29,6 +40,7 @@ export default async function Page() {
 
   return (
     <main className="min-h-svh w-full">
+      <JsonLd data={homePageJsonLd} />
       <Hero />
 
       <div className="mx-auto -mt-26 max-w-5xl px-5 pb-10 lg:px-6">

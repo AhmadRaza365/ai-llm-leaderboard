@@ -1,5 +1,6 @@
 import { getLlmModelsList } from "@/actions/actions"
 import LlmModelCard from "@/components/model/LlmModelCard"
+import JsonLd from "@/components/JsonLd"
 import { Button } from "@/components/ui/button"
 import {
   Pagination,
@@ -18,6 +19,12 @@ import {
   getPageNumbers,
   getSearchParamValue,
 } from "@/lib/pagination"
+import {
+  breadcrumbSchema,
+  graph,
+  itemListSchema,
+  webPageSchema,
+} from "@/lib/schema"
 import { ArrowUpRight } from "lucide-react"
 import { Metadata } from "next"
 import Link from "next/link"
@@ -26,28 +33,32 @@ type SearchParams = Promise<{
   [key: string]: string | string[] | undefined
 }>
 
+const modelsPageTitle =
+  "All LLM Models 2026 | Browse 200+ AI Models with Rankings & Benchmarks"
+const modelsPageDescription =
+  "Browse and compare 200+ top AI LLM models. Search, filter, and discover the best models with real-time rankings, scores, and benchmarks for coding, Arabic, legal, science, Python and more. Updated daily."
+
 export const metadata: Metadata = {
-  title:
-    "All LLM Models 2026 | Browse 200+ AI Models with Rankings & Benchmarks",
-  description:
-    "Browse and compare 200+ top AI LLM models. Search, filter, and discover the best models with real-time rankings, scores, and benchmarks for coding, Arabic, legal, science, Python and more. Updated daily.",
+  title: modelsPageTitle,
+  description: modelsPageDescription,
   robots: "index, follow",
+  alternates: {
+    canonical: "/models",
+  },
   openGraph: {
     images: "/images/models-social-image.jpg",
     type: "website",
-    title: `All LLM Models 2026 | Browse 200+ AI Models with Rankings & Benchmarks`,
+    title: modelsPageTitle,
     siteName: SITE_DATA.name,
     locale: "en_US",
-    description:
-      "Browse and compare 200+ top AI LLM models. Search, filter, and discover the best models with real-time rankings, scores, and benchmarks for coding, Arabic, legal, science, Python and more. Updated daily.",
+    description: modelsPageDescription,
     url: `${SITE_DATA.siteURL}/models`,
   },
   twitter: {
     card: "summary",
     creator: SITE_DATA.author,
-    title: `All LLM Models 2026 | Browse 200+ AI Models with Rankings & Benchmarks`,
-    description:
-      "Browse and compare 200+ top AI LLM models. Search, filter, and discover the best models with real-time rankings, scores, and benchmarks for coding, Arabic, legal, science, Python and more. Updated daily.",
+    title: modelsPageTitle,
+    description: modelsPageDescription,
     creatorId: SITE_DATA.socialHandle,
     images: "/images/models-social-image.jpg",
     site: SITE_DATA.name,
@@ -86,8 +97,35 @@ async function ModelsPage({ searchParams }: { searchParams: SearchParams }) {
     pagination
   const pages = getPageNumbers(currentPage, Math.max(totalPages, 1))
 
+  const modelsPageJsonLd = graph(
+    webPageSchema({
+      path: "/models",
+      name: modelsPageTitle,
+      description: modelsPageDescription,
+      type: "CollectionPage",
+    }),
+    breadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Models", path: "/models" },
+    ]),
+    itemListSchema({
+      id: `${SITE_DATA.siteURL}/models#page-${currentPage}`,
+      name:
+        currentPage > 1
+          ? `LLM models — page ${currentPage}`
+          : "LLM models directory",
+      description: modelsPageDescription,
+      items: models.map((model) => ({
+        name: model.name,
+        description: model.description,
+        author: model.authorDisplayName,
+      })),
+    })
+  )
+
   return (
     <main className="mt-20 min-h-svh py-16">
+      <JsonLd data={modelsPageJsonLd} />
       <section className="mx-auto flex max-w-5xl flex-col items-center px-6 py-12 text-center">
         <h1 className="font-satoshi text-4xl leading-[1.4] font-medium tracking-tight text-balance sm:text-5xl md:text-6xl lg:text-7xl">
           List of All{" "}
