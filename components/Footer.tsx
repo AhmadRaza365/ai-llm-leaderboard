@@ -156,13 +156,28 @@ const Footer = () => {
           <Separator />
           <div className="flex flex-col-reverse items-center justify-between gap-x-2 gap-y-5 px-6 py-8 sm:flex-row xl:px-0">
             {/* Copyright */}
-            <span className="text-muted-foreground">
-              &copy; {new Date().getFullYear()}{" "}
-              <Link href="/" target="_blank">
-                {SITE_DATA.name}
-              </Link>
-              . All rights reserved.
-            </span>
+            <div className="flex flex-col items-center gap-1 sm:items-start">
+              <span className="text-muted-foreground">
+                &copy; {new Date().getFullYear()}{" "}
+                <Link href="/" target="_blank">
+                  {SITE_DATA.name}
+                </Link>
+                . All rights reserved.
+              </span>
+              <span className="text-muted-foreground">
+                Designed and developed by{" "}
+                <Link
+                  href={SITE_DATA.portfolioURL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-foreground hover:underline"
+                >
+                  {SITE_DATA.portfolioAuthor}
+                </Link>{" "}
+                with <span className="sr-only">love</span>
+                <span aria-hidden="true">❤️</span>
+              </span>
+            </div>
 
             <div className="flex items-center gap-5 text-muted-foreground">
               <Link href="#" target="_blank">

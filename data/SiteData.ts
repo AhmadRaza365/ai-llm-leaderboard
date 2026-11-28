@@ -13,4 +13,6 @@ export const SITE_DATA = {
   socialHandle: "ai-llm-leaderboard",
   author: "ai-llm-leaderboard",
   siteEmail: "contact@ai-llm-leaderboard.com",
+  portfolioURL: "https://ahmadraza365.com",
+  portfolioAuthor: "Ahmad Raza",
 }
