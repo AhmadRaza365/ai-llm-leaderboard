@@ -12,7 +12,7 @@ export const SITE_DATA = {
   siteMetaImage: "/images/ai-llm-leaderboard.jpg",
   socialHandle: "ai-llm-leaderboard",
   author: "ai-llm-leaderboard",
-  siteEmail: "contact@ai-llm-leaderboard.com",
+  siteEmail: "ahmadraza365pro@gmail.com",
   portfolioURL: "https://ahmadraza365.com",
   portfolioAuthor: "Ahmad Raza",
 }
