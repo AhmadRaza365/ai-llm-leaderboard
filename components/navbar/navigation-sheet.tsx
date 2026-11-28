@@ -57,6 +57,11 @@ export const NavigationSheet = () => {
               New Models
             </Link>
           </SheetClose>
+          <SheetClose asChild>
+            <Link className="inline-block" href="/contact">
+              Contact
+            </Link>
+          </SheetClose>
           {/* <Link className="inline-block" href="/blog">
             Blog
           </Link> */}
