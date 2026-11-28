@@ -4,6 +4,7 @@ import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 import AnimatedGridPattern from "@/components/backgrounds/AnimatedGridPattern"
+import QuickPicks from "@/components/home/QuickPicks"
 
 export default function Hero() {
   return (
@@ -53,6 +54,8 @@ export default function Hero() {
             </Button>
           </Link>
         </div>
+
+        <QuickPicks className="mt-12" />
       </div>
     </div>
   )

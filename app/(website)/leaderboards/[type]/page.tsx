@@ -1,5 +1,8 @@
 import { getRankingsByKeyword } from "@/actions/actions"
 import LeaderBoard from "@/components/rankings/LeaderBoard"
+import RelatedLeaderboards from "@/components/rankings/RelatedLeaderboards"
+import RankingMethodology from "@/components/rankings/RankingMethodology"
+import NewsletterCta from "@/components/newsletter/NewsletterCta"
 import JsonLd from "@/components/JsonLd"
 import {
   CATEGORIES,
@@ -126,7 +129,12 @@ async function UseCaseLeaderBoard({
         hideOptions={boardType === "top-usage"}
         title={title}
         description={description}
+        lastUpdated={ranking.lastUpdated}
       />
+
+      <RelatedLeaderboards currentSlug={decodedType} />
+      <RankingMethodology />
+      <NewsletterCta />
     </main>
   )
 }
