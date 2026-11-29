@@ -121,7 +121,7 @@ const Footer = () => {
               {/* Subscribe Newsletter */}
               <div className="mt-8 w-full">
                 <h6 className="font-medium">Stay up to date</h6>
-                <SubscribeNewsLetter />
+                <SubscribeNewsLetter source="footer" />
               </div>
             </div>
 

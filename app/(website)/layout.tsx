@@ -1,5 +1,6 @@
 import Navbar from "@/components/navbar/navbar"
 import Footer from "@/components/Footer"
+import OutboundLinkTracker from "@/components/analytics/OutboundLinkTracker"
 import NextTopLoader from "nextjs-toploader"
 
 export default function RootLayout({
@@ -10,6 +11,7 @@ export default function RootLayout({
   return (
     <>
       <Navbar />
+      <OutboundLinkTracker />
       <NextTopLoader
         color="oklch(0.52 0.105 223.128)"
         showForHashAnchor

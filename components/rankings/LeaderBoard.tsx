@@ -13,8 +13,9 @@ import {
 } from "../ui/combobox"
 import RankingCard from "./RankingCard"
 import LastUpdated from "@/components/shared/LastUpdated"
+import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics"
 import { leaderboardHref } from "@/lib/leaderboardSlug"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 function LeaderBoard({
   ranking,
@@ -38,6 +39,7 @@ function LeaderBoard({
 }) {
   const { ranks, name, description: rankingDescription } = ranking
   const router = useRouter()
+  const pathname = usePathname()
 
   const sortedRanks = (ranks || []).sort((a, b) => a.position - b.position)
 
@@ -74,7 +76,12 @@ function LeaderBoard({
                 )?.slug
 
                 if (slug) {
-                  router.push(leaderboardHref(slug))
+                  const href = leaderboardHref(slug)
+                  trackEvent(ANALYTICS_EVENTS.leaderboardSelect, {
+                    from: pathname,
+                    to: href,
+                  })
+                  router.push(href)
                 }
               }}
               defaultValue={preSelectedOption}
