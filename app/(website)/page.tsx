@@ -1,6 +1,8 @@
 import { getRankingsByKeyword } from "@/actions/actions"
 import Hero from "@/components/hero/Hero"
 import RankingSection from "@/components/rankings/RankingSection"
+import RankingMethodology from "@/components/rankings/RankingMethodology"
+import NewsletterCta from "@/components/newsletter/NewsletterCta"
 import { Button } from "@/components/ui/button"
 import JsonLd from "@/components/JsonLd"
 import {
@@ -12,6 +14,12 @@ import { SITE_DATA } from "@/data/SiteData"
 import { Ranking } from "@/interfaces/Ranking"
 import { graph, webPageSchema } from "@/lib/schema"
 import Link from "next/link"
+
+/**
+ * The homepage is prerendered, so without this the rankings it shows are frozen
+ * at build time while the copy promises daily updates.
+ */
+export const revalidate = 3600
 
 const homePageJsonLd = graph(
   webPageSchema({
@@ -98,6 +106,9 @@ export default async function Page() {
           </Button>
         </Link>
       </section>
+
+      <RankingMethodology />
+      <NewsletterCta />
     </main>
   )
 }

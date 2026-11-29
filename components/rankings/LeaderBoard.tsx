@@ -12,6 +12,7 @@ import {
   ComboboxList,
 } from "../ui/combobox"
 import RankingCard from "./RankingCard"
+import LastUpdated from "@/components/shared/LastUpdated"
 import { leaderboardHref } from "@/lib/leaderboardSlug"
 import { useRouter } from "next/navigation"
 
@@ -22,6 +23,7 @@ function LeaderBoard({
   hideOptions = false,
   description,
   title,
+  lastUpdated,
 }: {
   ranking: Ranking
   selectionOptions: {
@@ -32,6 +34,7 @@ function LeaderBoard({
   hideOptions?: boolean
   title: string
   description: string
+  lastUpdated?: string | Date | null
 }) {
   const { ranks, name, description: rankingDescription } = ranking
   const router = useRouter()
@@ -56,6 +59,10 @@ function LeaderBoard({
           <p className={`mt-3.5 text-base text-pretty text-muted-foreground`}>
             {description || rankingDescription}
           </p>
+          <LastUpdated
+            date={lastUpdated ?? ranking.lastUpdated}
+            className="mt-2"
+          />
         </section>
         {!hideOptions && (
           <section className="min-w-fit">

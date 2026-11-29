@@ -9,6 +9,7 @@ import {
 } from "../ui/combobox"
 import RankingCard from "./RankingCard"
 import { GlowingEffect } from "../ui/glowing-effect"
+import LastUpdated from "@/components/shared/LastUpdated"
 import { Ranking } from "@/interfaces/Ranking"
 import { leaderboardHref } from "@/lib/leaderboardSlug"
 import { useRouter } from "next/navigation"
@@ -33,7 +34,7 @@ function RankingSection({
   description,
   title,
 }: Props) {
-  const { name, description: rankingDescription, ranks } = details
+  const { name, description: rankingDescription, lastUpdated, ranks } = details
   const router = useRouter()
   const ranking = (ranks || []).sort((a, b) => a.position - b.position)
 
@@ -67,6 +68,7 @@ function RankingSection({
           >
             {description || rankingDescription}
           </p>
+          <LastUpdated date={lastUpdated} className="mt-2" />
         </section>
         <section className="min-w-fit">
           <Combobox
