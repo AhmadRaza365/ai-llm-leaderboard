@@ -12,6 +12,7 @@ import {
   ComboboxList,
 } from "../ui/combobox"
 import RankingCard from "./RankingCard"
+import { leaderboardHref } from "@/lib/leaderboardSlug"
 import { useRouter } from "next/navigation"
 
 function LeaderBoard({
@@ -66,7 +67,7 @@ function LeaderBoard({
                 )?.slug
 
                 if (slug) {
-                  router.push(`/leaderboards/${slug}`)
+                  router.push(leaderboardHref(slug))
                 }
               }}
               defaultValue={preSelectedOption}

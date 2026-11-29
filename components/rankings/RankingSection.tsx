@@ -10,6 +10,7 @@ import {
 import RankingCard from "./RankingCard"
 import { GlowingEffect } from "../ui/glowing-effect"
 import { Ranking } from "@/interfaces/Ranking"
+import { leaderboardHref } from "@/lib/leaderboardSlug"
 import { useRouter } from "next/navigation"
 
 type Props = {
@@ -76,7 +77,7 @@ function RankingSection({
               )?.slug
 
               if (slug) {
-                router.push(`/leaderboards/${slug}`)
+                router.push(leaderboardHref(slug))
               }
             }}
             defaultValue={preSelectedOption}

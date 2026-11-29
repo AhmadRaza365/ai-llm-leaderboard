@@ -12,6 +12,7 @@ import {
 import { Logo } from "@/components/Logo"
 import { SITE_DATA } from "@/data/SiteData"
 import { CATEGORIES } from "@/data/Categories"
+import { leaderboardHref } from "@/lib/leaderboardSlug"
 
 export const NavigationSheet = () => {
   return (
@@ -43,7 +44,7 @@ export const NavigationSheet = () => {
                   <SheetClose asChild>
                     <Link
                       className="flex items-center gap-2"
-                      href={`/leaderboards/${category.slug}`}
+                      href={leaderboardHref(category.slug)}
                     >
                       {category.name}
                     </Link>
