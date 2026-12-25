@@ -67,14 +67,22 @@ export const CATEGORY_BOARDS = {
 /** "Best overall" board — the honest replacement for a usage ranking. */
 export const OVERALL_BOARD = {
   signals: [
-    ["aa_intelligence", 0.4],
-    ["lb_overall", 0.25],
+    ["aa_intelligence", 0.5],
+    ["lb_overall", 0.2],
     ["lb_reasoning", 0.1],
     ["lb_coding", 0.1],
-    ["lb_language", 0.075],
-    ["lb_if", 0.075],
+    ["lb_language", 0.05],
+    ["lb_if", 0.05],
   ],
   fallback: [["lb_overall", 0.5], ["lb_reasoning", 0.3], ["lb_coding", 0.2]],
+  /**
+   * One signal is enough here. The Intelligence Index is itself a composite of
+   * many evaluations, and requiring two signals silently limited this board to
+   * the ~58 models LiveBench has measured — the newest models, which only
+   * Artificial Analysis covers, were missing from the flagship board while
+   * appearing on the domain boards.
+   */
+  minSignals: 1,
 }
 
 /**

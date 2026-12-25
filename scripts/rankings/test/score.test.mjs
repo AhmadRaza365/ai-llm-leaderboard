@@ -89,3 +89,14 @@ test("limit trims the board without reordering", () => {
   assert.equal(entries.length, 2)
   assert.equal(considered, 3)
 })
+
+test("a board can opt into ranking single-signal models", () => {
+  // The overall board allows one signal (the Intelligence Index is itself a
+  // composite), otherwise models only Artificial Analysis has measured are
+  // missing from it while appearing on the domain boards.
+  const single = { signals: [["lb_coding", 0.6], ["lb_reasoning", 0.4]], minSignals: 1 }
+  const { entries } = rankBoard({ models: pool, board: single, percentileIndex })
+
+  assert.ok(entries.some((entry) => entry.model.name === "Delta"), "single-signal model included")
+  assert.ok(!entries.some((entry) => entry.model.name === "Epsilon"), "model with no data still excluded")
+})

@@ -91,7 +91,7 @@ export function resolveWeights(board, percentileIndex) {
  * Returns null when the model has too little of the board's signal set to be
  * ranked on it honestly.
  */
-export function scoreModel(model, weights, percentileIndex) {
+export function scoreModel(model, weights, percentileIndex, minSignals = MIN_SIGNALS) {
   let weighted = 0
   let totalWeight = 0
   let signalCount = 0
@@ -110,7 +110,7 @@ export function scoreModel(model, weights, percentileIndex) {
     used[signal] = Number(percentile.toFixed(1))
   }
 
-  if (signalCount < MIN_SIGNALS || totalWeight <= 0) return null
+  if (signalCount < minSignals || totalWeight <= 0) return null
 
   return {
     score: Number((weighted / totalWeight).toFixed(2)),
@@ -128,7 +128,7 @@ export function rankBoard({ models, board, percentileIndex, limit = 25 }) {
   const scored = []
 
   for (const model of models) {
-    const result = scoreModel(model, resolved.weights, percentileIndex)
+    const result = scoreModel(model, resolved.weights, percentileIndex, board.minSignals)
     if (!result) continue
 
     const covered = resolved.weights
