@@ -20,6 +20,10 @@ on:
         description: "Compute and print without writing to MongoDB"
         type: boolean
         default: false
+      dedupe_models:
+        description: "After publishing, delete duplicate model documents left by the first run"
+        type: boolean
+        default: false
 
 concurrency:
   group: refresh-rankings
@@ -80,6 +84,17 @@ jobs:
           else
             node scripts/rankings/refresh.mjs --limit=${{ github.event.inputs.limit || 25 }}
           fi
+
+      # The first automated run inserted a second copy of every model, because
+      # the existing records used the old scraper's naming. Identity matching is
+      # fixed; this removes the copies already in the database. It runs after the
+      # publish so the keeper is the document the fresh rankings point at.
+      - name: Remove duplicate model documents
+        if: steps.config.outputs.configured == 'true' && github.event.inputs.dedupe_models == 'true'
+        env:
+          NEXT_MONGO_URI: ${{ secrets.NEXT_MONGO_URI }}
+          NEXT_MONGO_DB_NAME: ${{ secrets.NEXT_MONGO_DB_NAME }}
+        run: node scripts/rankings/dedupe-models.mjs --apply
 
       # The snapshot is the audit trail: what each board looked like on this day,
       # and which sources produced it.
