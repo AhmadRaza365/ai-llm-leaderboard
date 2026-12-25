@@ -44,7 +44,13 @@ export async function getRankingsByKeyword({
       name: latestRanking?.name || "",
       description: latestRanking?.description || "",
       lastUpdated: latestRanking?.lastUpdated || new Date(),
-      ranks: latestRanking?.ranks || [],
+      // A ranking can outlive a model document (a deleted or merged model).
+      // Mongoose populate leaves those entries null, and rendering one throws —
+      // which is how a data problem turns into a 500 on 66 boards. Drop them
+      // here and renumber, so a board degrades to fewer rows instead of failing.
+      ranks: (latestRanking?.ranks || [])
+        .filter((rank) => Boolean(rank?.model))
+        .map((rank, index) => ({ ...rank, position: index + 1 })),
       type: cleanType,
       // Provenance written by the ranking pipeline: the page uses it to say how
       // the board was actually built and whether it fell back.

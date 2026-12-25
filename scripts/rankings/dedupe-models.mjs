@@ -49,10 +49,26 @@ try {
     .find({}, { projection: { name: 1, slug: 1, author: 1, createdAt: 1, image: 1, sources: 1 } })
     .toArray()
 
-  // Every model id a ranking points at must survive, or the board renders a
-  // card with no model behind it.
+  // Every model id the *live* ranking points at must survive, or the board
+  // renders a card with no model behind it. Only the newest document per type
+  // counts: older ranking documents reference model ids that were replaced, and
+  // treating those as "referenced" made the keeper a legacy row whose id no
+  // live board uses — deleting the record the site actually needs.
+  const liveRankings = new Map()
+
+  for (const ranking of await db
+    .collection(RANKINGS)
+    .find({}, { projection: { type: 1, ranks: 1, createdAt: 1 } })
+    .toArray()) {
+    const key = String(ranking.type ?? "").toLowerCase()
+    const current = liveRankings.get(key)
+    if (!current || new Date(ranking.createdAt ?? 0) > new Date(current.createdAt ?? 0)) {
+      liveRankings.set(key, ranking)
+    }
+  }
+
   const referenced = new Set()
-  for (const ranking of await db.collection(RANKINGS).find({}, { projection: { ranks: 1 } }).toArray()) {
+  for (const ranking of liveRankings.values()) {
     for (const rank of ranking.ranks ?? []) {
       if (rank?.model) referenced.add(String(rank.model))
     }
