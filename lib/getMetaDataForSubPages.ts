@@ -1130,31 +1130,31 @@ export const PagesMetaData = {
   },
   "top-usage": {
     meta: {
-      title: "Top Used LLMs 2026 | Most Popular AI Models by Real-World Usage",
+      title: "Best LLMs Overall 2026 | Top AI Models Ranked by Benchmark Performance",
       description:
-        "Discover the most widely used LLM models in 2026. Real-time ranking based on actual adoption, developer usage, traffic, and community popularity.",
+        "The best AI models overall in 2026, ranked on measured benchmark performance: intelligence, reasoning, coding and language. Rebuilt daily from published evaluations.",
       metaImage: {
-        heading: "Top Used LLMs",
-        subHeading: "Most Popular AI Models by Usage 2026",
+        heading: "Best LLMs Overall",
+        subHeading: "Top AI Models by Benchmark Performance 2026",
       },
     },
-    heading: "Ranking by Top Usage",
+    heading: "Overall LLM Rankings",
     description:
-      "See which AI models are being used the most in real-world applications. Rankings based on adoption rate, developer preference, API calls, and community engagement.",
+      "The strongest models overall, ranked on measured benchmark performance rather than popularity. Every position comes from published evaluations and is rebuilt daily.",
   },
   general: {
     meta: {
-      title: "Top Used LLMs 2026 | Most Popular AI Models by Real-World Usage",
+      title: "Best LLMs Overall 2026 | Top AI Models Ranked by Benchmark Performance",
       description:
-        "Discover the most widely used LLM models in 2026. Real-time ranking based on actual adoption, developer usage, traffic, and community popularity.",
+        "The best AI models overall in 2026, ranked on measured benchmark performance: intelligence, reasoning, coding and language. Rebuilt daily from published evaluations.",
       metaImage: {
-        heading: "Top Used LLMs",
-        subHeading: "Most Popular AI Models by Usage 2026",
+        heading: "Best LLMs Overall",
+        subHeading: "Top AI Models by Benchmark Performance 2026",
       },
     },
-    heading: "Ranking by Top Usage",
+    heading: "Overall LLM Rankings",
     description:
-      "See which AI models are being used the most in real-world applications. Rankings based on adoption rate, developer preference, API calls, and community engagement.",
+      "The strongest models overall, ranked on measured benchmark performance rather than popularity. Every position comes from published evaluations and is rebuilt daily.",
   },
 }
 

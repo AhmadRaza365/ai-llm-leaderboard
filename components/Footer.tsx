@@ -21,7 +21,7 @@ const footerSections = [
         href: "/leaderboards/programming-languages",
       },
       {
-        title: "Ranking by Top Usage",
+        title: "Overall Rankings",
         href: "/leaderboards/top-usage",
       },
       {
@@ -29,7 +29,7 @@ const footerSections = [
         href: "/models",
       },
       {
-        title: "Top Models in General Category",
+        title: "Overall Leaderboard",
         href: "/leaderboards/general",
       },
     ],

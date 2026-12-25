@@ -45,9 +45,12 @@ export const getLeaderboardType = (slug: string) => {
   }
 
   if (canonicalSlug === "top-usage" || canonicalSlug === "general") {
+    // These two URLs used to render a usage ranking. Usage data is no longer
+    // collected, and a board must not claim a measurement it does not have, so
+    // they now show the overall performance board.
     return {
       boardType: "top-usage",
-      keyword: "top-usage",
+      keyword: "overall",
       optionName: "",
     }
   }
