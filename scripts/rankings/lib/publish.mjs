@@ -95,18 +95,40 @@ export async function publishModels(db, models) {
     }
 
     const author = slugToKey(model.author)
+
+    /**
+     * `slug` is the unique key in this collection, so the document that owns it
+     * is the canonical record and must be the one updated. Matching by name
+     * first picked the legacy record instead, and writing the catalogue slug
+     * onto it then collided with the duplicate that already held that slug —
+     * the E11000 that kept failing the refresh.
+     */
     const match =
+      byKey.get(slugToKey(model.slug)) ??
       byKey.get(`${strictKey(model.name)}|${author}`) ??
-      byKey.get(`${strictKey(model.slug)}|${author}`) ??
-      byKey.get(slugToKey(model.slug))
+      byKey.get(`${strictKey(model.slug)}|${author}`)
 
     if (match) {
       // `image` is owned by the CDN upload flow: never clear it from here.
       delete document.image
 
-      await db.collection(MODELS).updateOne({ _id: match._id }, { $set: document })
-      ids.set(model.externalId, match._id)
-      updated += 1
+      try {
+        await db.collection(MODELS).updateOne({ _id: match._id }, { $set: document })
+        ids.set(model.externalId, match._id)
+        updated += 1
+      } catch (error) {
+        if (error?.code !== 11000) throw error
+
+        // Another document already holds this slug: update that one, which is
+        // the record the unique index considers canonical.
+        const owner = await db.collection(MODELS).findOne({ slug: document.slug })
+        if (!owner) throw error
+
+        await db.collection(MODELS).updateOne({ _id: owner._id }, { $set: document })
+        ids.set(model.externalId, owner._id)
+        updated += 1
+        adopted += 1
+      }
     } else {
       try {
         const result = await db.collection(MODELS).insertOne({

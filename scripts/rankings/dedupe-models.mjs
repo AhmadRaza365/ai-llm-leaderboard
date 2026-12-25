@@ -46,7 +46,7 @@ const db = client.db(dbName)
 try {
   const models = await db
     .collection(MODELS)
-    .find({}, { projection: { name: 1, slug: 1, author: 1, createdAt: 1, image: 1 } })
+    .find({}, { projection: { name: 1, slug: 1, author: 1, createdAt: 1, image: 1, sources: 1 } })
     .toArray()
 
   // Every model id a ranking points at must survive, or the board renders a
@@ -67,13 +67,19 @@ try {
     groups.get(key).push(model)
   }
 
+  const pickKeeper = (docs) =>
+    docs.find((doc) => referenced.has(String(doc._id))) ??
+    // Prefer the record the pipeline manages (it carries the catalogue slug,
+    // name and description) over the old scraper's copy, whose CDN image is
+    // moved across below.
+    docs.find((doc) => doc.sources?.openrouter) ??
+    [...docs].sort((a, b) => new Date(a.createdAt ?? 0) - new Date(b.createdAt ?? 0))[0]
+
   const duplicates = [...groups.entries()].filter(([, docs]) => docs.length > 1)
   let toDelete = 0
 
   for (const [key, docs] of duplicates) {
-    const keeper =
-      docs.find((doc) => referenced.has(String(doc._id))) ??
-      [...docs].sort((a, b) => new Date(a.createdAt ?? 0) - new Date(b.createdAt ?? 0))[0]
+    const keeper = pickKeeper(docs)
 
     const extras = docs.filter((doc) => String(doc._id) !== String(keeper._id))
     toDelete += extras.length
@@ -93,9 +99,7 @@ try {
     const ids = []
 
     for (const [, docs] of duplicates) {
-      const keeper =
-        docs.find((doc) => referenced.has(String(doc._id))) ??
-        [...docs].sort((a, b) => new Date(a.createdAt ?? 0) - new Date(b.createdAt ?? 0))[0]
+      const keeper = pickKeeper(docs)
 
       const extras = docs.filter((doc) => String(doc._id) !== String(keeper._id))
 
