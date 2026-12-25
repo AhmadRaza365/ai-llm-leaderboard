@@ -12,7 +12,7 @@
     "typecheck": "next typegen && tsc --noEmit",
     "rankings:refresh": "node scripts/rankings/refresh.mjs",
     "rankings:dry": "node scripts/rankings/refresh.mjs --dry-run",
-    "rankings:test": "node --test scripts/rankings/test/"
+    "rankings:test": "node --test scripts/rankings/test/*.test.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",

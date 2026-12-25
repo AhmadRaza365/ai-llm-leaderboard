@@ -30,6 +30,12 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
+    # The snapshot commit needs to push back to the repo; without this the
+    # default token is read-only on many repos and the step fails after the
+    # rankings have already been published.
+    permissions:
+      contents: write
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
