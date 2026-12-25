@@ -1,0 +1,6 @@
+{
+  "$comment": "Manual joins, keyed by OpenRouter model id then the benchmark row's own id. Only needed when name normalisation cannot reach the model; an entry here overrides the automatic join, so keep it short and justified by a real mismatch.",
+  "artificialanalysis": {},
+  "livebench": {},
+  "aider": {}
+}

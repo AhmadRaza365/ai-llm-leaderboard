@@ -81,4 +81,32 @@ npm run build
 
 ---
 
+## 📊 How the rankings are updated
+
+Every board is rebuilt from **measured benchmark performance** — not token
+volume — by `scripts/rankings/`, scheduled daily in
+`.github/workflows/refresh-rankings.yml`. Sources: OpenRouter (catalogue),
+LiveBench (per-suite scores), Aider Polyglot (agentic code editing) and
+Artificial Analysis (Intelligence Index + capability indexes; needs a free
+`AA_API_KEY`).
+
+```bash
+npm run rankings:test      # unit tests for the join + scoring logic
+npm run rankings:dry       # compute every board and print it, no DB writes
+npm run rankings:refresh   # write to NEXT_MONGO_URI / NEXT_MONGO_DB_NAME
+```
+
+Each run stores `data/rankings-history/YYYY-MM-DD.json` (top ten per board, the
+weights used, which sources answered) and stamps the ranking documents with the
+date shown on the page.
+
+Full method, weights and known limitations:
+[docs/ranking-methodology.md](docs/ranking-methodology.md), published at
+[/methodology](https://ai-llm-leaderboard.com/methodology).
+
+Required GitHub secrets for the scheduled refresh: `NEXT_MONGO_URI`,
+`NEXT_MONGO_DB_NAME`; optional `AA_API_KEY` and `NEXT_SLACK_WEBHOOK_URL`.
+
+---
+
 Made with ❤️ for the AI community

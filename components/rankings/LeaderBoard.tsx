@@ -12,6 +12,7 @@ import {
   ComboboxList,
 } from "../ui/combobox"
 import RankingCard from "./RankingCard"
+import BoardMethodBadge from "./BoardMethodBadge"
 import LastUpdated from "@/components/shared/LastUpdated"
 import { ANALYTICS_EVENTS, trackEvent } from "@/lib/analytics"
 import { leaderboardHref } from "@/lib/leaderboardSlug"
@@ -65,6 +66,7 @@ function LeaderBoard({
             date={lastUpdated ?? ranking.lastUpdated}
             className="mt-2"
           />
+          <BoardMethodBadge ranking={ranking} className="mt-3" />
         </section>
         {!hideOptions && (
           <section className="min-w-fit">
@@ -125,6 +127,7 @@ function LeaderBoard({
                 tokens={contextLength}
                 layoutType="standalone"
                 image={image}
+                score={rank.score}
               />
             )
           })}
@@ -149,6 +152,7 @@ function LeaderBoard({
                 tokens={contextLength}
                 layoutType="standalone"
                 image={image}
+                score={rank.score}
               />
             )
           })}

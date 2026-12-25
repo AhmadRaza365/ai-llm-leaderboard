@@ -137,6 +137,7 @@ function RankingSection({
                 tokens={contextLength}
                 layoutType={layout}
                 image={image}
+                score={rank.score}
               />
             )
           })}
@@ -165,6 +166,7 @@ function RankingSection({
                   tokens={contextLength}
                   layoutType={layout}
                   image={image}
+                  score={rank.score}
                 />
               )
             })}

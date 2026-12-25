@@ -13,6 +13,8 @@ type Props = {
   tokens?: number
   layoutType?: "standalone" | "compact"
   image?: string
+  /** Measured board score (0-100). Absent on rankings that predate scoring. */
+  score?: number
 }
 
 function RankingCard({
@@ -23,6 +25,7 @@ function RankingCard({
   tokens,
   layoutType = "standalone",
   image,
+  score,
 }: Props) {
   const layout: "large" | "compact" =
     rank >= 1 && rank <= 3 && layoutType !== "compact" ? "large" : "compact"
@@ -80,6 +83,18 @@ function RankingCard({
               </p>
             </>
           )}
+
+          {typeof score === "number" && (
+            <>
+              •
+              <p
+                className="text-xs font-normal tabular-nums lg:text-sm"
+                title="Weighted percentile across the benchmarks this board is built on"
+              >
+                score {score}
+              </p>
+            </>
+          )}
         </div>
         {layout === "large" && (
           <p className="mt-2 line-clamp-3 text-xs font-normal lg:line-clamp-3 lg:text-sm">
@@ -88,7 +103,16 @@ function RankingCard({
         )}
       </section>
 
-      {tokens && layout === "compact" && (
+      {typeof score === "number" && layout === "compact" && (
+        <p
+          className="ml-auto text-end text-xs font-normal tabular-nums lg:text-base"
+          title="Weighted percentile across the benchmarks this board is built on"
+        >
+          {score.toFixed(1)}
+        </p>
+      )}
+
+      {tokens && layout === "compact" && typeof score !== "number" && (
         <p className="ml-auto text-end text-xs font-normal lg:text-base">
           {formatNumberToShortScaleNotation(tokens)} tokens
         </p>

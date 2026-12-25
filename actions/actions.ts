@@ -46,6 +46,10 @@ export async function getRankingsByKeyword({
       lastUpdated: latestRanking?.lastUpdated || new Date(),
       ranks: latestRanking?.ranks || [],
       type: cleanType,
+      // Provenance written by the ranking pipeline: the page uses it to say how
+      // the board was actually built and whether it fell back.
+      source: latestRanking?.source,
+      methodology: latestRanking?.methodology,
     }
 
     return JSON.stringify(ranking)

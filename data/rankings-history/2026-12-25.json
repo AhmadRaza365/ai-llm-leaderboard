@@ -1,0 +1,7366 @@
+{
+  "generatedAt": "2026-12-25T08:17:15.081Z",
+  "sources": {
+    "openrouter": {
+      "ok": true,
+      "rows": 489
+    },
+    "livebench": {
+      "ok": true,
+      "rows": 71
+    },
+    "aider": {
+      "ok": true,
+      "rows": 68
+    },
+    "artificialanalysis": {
+      "ok": false,
+      "error": "artificialanalysis: AA_API_KEY is not set"
+    }
+  },
+  "matching": {
+    "matched": {
+      "artificialanalysis": 0,
+      "livebench": 58,
+      "aider": 18
+    },
+    "unmatched": {
+      "artificialanalysis": [],
+      "livebench": [
+        "deepseek-v4-pro",
+        "grok-build-0.1",
+        "qwen3.8-max",
+        "smaug-agentic",
+        "smaug-mini",
+        "ox-alpha-max",
+        "qwen3.8-flash-next",
+        "nemotron-3-ultra-550b-a55b",
+        "smaug-flash",
+        "claude-opus-5-5-xhigh-effort",
+        "claude-sonnet-5-5-xhigh-effort",
+        "gpt-6.1-sol-xhigh",
+        "claude-haiku-5-5-max-effort",
+        "muse-wonder-1.0-max",
+        "nemotron-3.5-lightning-30b-a3b"
+      ],
+      "aider": [
+        "Gemini 2.0 Pro exp-02-05",
+        "claude-3-5-sonnet-20241022",
+        "gpt-4o-2024-08-06",
+        "o1-2024-12-17 (high)",
+        "DeepSeek Chat V2.5",
+        "claude-3-5-haiku-20241022",
+        "o1-mini-2024-09-12",
+        "gemini-exp-1206",
+        "gemini-2.0-flash-exp",
+        "yi-lightning",
+        "DeepSeek Chat V3 (prev)",
+        "Codestral 25.01",
+        "DeepSeek R1",
+        "DeepSeek R1 + claude-3-5-sonnet-20241022",
+        "qwen-max-2025-01-25",
+        "o3-mini (medium)",
+        "o3-mini (high)",
+        "gemini-2.0-flash-thinking-exp-01-21",
+        "chatgpt-4o-latest (2025-02-15)",
+        "claude-3-7-sonnet-20250219 (no thinking)",
+        "claude-3-7-sonnet-20250219 (32k thinking tokens)",
+        "gpt-4.5-preview",
+        "QwQ-32B",
+        "QwQ-32B + Qwen 2.5 Coder Instruct",
+        "command-a-03-2025-quality",
+        "Gemini 2.5 Pro Preview 03-25",
+        "chatgpt-4o-latest (2025-03-29)",
+        "Quasar Alpha",
+        "Grok 3 Beta",
+        "Grok 3 Mini Beta (low)",
+        "Grok 3 Mini Beta (high)",
+        "Optimus Alpha",
+        "o4-mini (high)",
+        "openhands-lm-32b-v0.1",
+        "gemini-2.5-flash-preview-04-17 (default)",
+        "Gemini 2.5 Pro Preview 05-06",
+        "Qwen3 235B A22B diff, no think, Alibaba API",
+        "claude-sonnet-4-20250514 (no thinking)",
+        "claude-sonnet-4-20250514 (32k thinking)",
+        "claude-opus-4-20250514 (no think)",
+        "claude-opus-4-20250514 (32k thinking)",
+        "gemini-2.5-flash-preview-05-20 (no think)",
+        "gemini-2.5-flash-preview-05-20 (24k think)",
+        "gemini-2.5-pro-preview-06-05 (default think)",
+        "gemini-2.5-pro-preview-06-05 (32k think)",
+        "DeepSeek R1 (0528)",
+        "o3 (high)",
+        "o3",
+        "o3 (high) + gpt-4.1",
+        "o3-pro (high)",
+        "grok-4 (high)",
+        "Kimi K2",
+        "gpt-5 (medium)",
+        "gpt-5 (low)",
+        "DeepSeek-V3.2-Exp (Reasoner)"
+      ]
+    }
+  },
+  "boards": [
+    {
+      "type": "overall",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_overall": 0.25,
+        "lb_reasoning": 0.1,
+        "lb_coding": 0.1,
+        "lb_language": 0.075,
+        "lb_if": 0.075
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 94.68,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 93.25,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 90.59,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 89.15,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 87.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 87.79,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.62,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 82.11,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 79.38,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 78.16,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "programming",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.3,
+        "aider_polyglot": 0.25,
+        "lb_coding": 0.25,
+        "lb_reasoning": 0.1
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.15,
+          "coverage": 0.72
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.42,
+          "coverage": 0.72
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.79,
+          "coverage": 0.72
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.53,
+          "coverage": 0.72
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.48,
+          "coverage": 0.72
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.36,
+          "coverage": 0.72
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 81.9,
+          "coverage": 0.72
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 81.5,
+          "coverage": 0.72
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 78.71,
+          "coverage": 0.72
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 76.92,
+          "coverage": 0.72
+        }
+      ]
+    },
+    {
+      "type": "roleplay",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 93.57,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 92.64,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 92.24,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 89.99,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 89.59,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 84.28,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 82.69,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 79.64,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 78.18,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 77.65,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "marketing",
+      "method": "measured",
+      "usedFallback": true,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.35,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.63,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.65,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 92.08,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.77,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 89.42,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 87.54,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 85.82,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 82.52,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 81.74,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.39,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "seo",
+      "method": "measured",
+      "usedFallback": true,
+      "considered": 58,
+      "weights": {
+        "lb_data": 0.3,
+        "lb_language": 0.25
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 97.41,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 96.79,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 95.38,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 91.93,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 91.77,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 88.17,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 87.85,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "openai-gpt-6-sol",
+          "name": "GPT-6 Sol",
+          "score": 86.91,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 77.98,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 76.72,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "technology",
+      "method": "measured",
+      "usedFallback": true,
+      "considered": 58,
+      "weights": {
+        "lb_reasoning": 0.4,
+        "lb_coding": 0.3
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 96.43,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 94.7,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 94.21,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 92.24,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 87.68,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 86.7,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 85.1,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 84.73,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 83.74,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 82.14,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "science",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_math": 0.25,
+        "lb_reasoning": 0.25
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.41,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 96.55,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 96.55,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.69,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 91.38,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 89.66,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 85.34,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 82.76,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 81.03,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "translation",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.4,
+        "lb_if": 0.15,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 94.09,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 93.23,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 91.63,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 89.04,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 85.84,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 81.53,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 81.03,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 80.42,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 78.2,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "legal",
+      "method": "measured",
+      "usedFallback": true,
+      "considered": 58,
+      "weights": {
+        "lb_reasoning": 0.3,
+        "lb_language": 0.25
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 97.41,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 96.79,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 94.75,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 90.99,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 90.67,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 90.36,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 87.85,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 85.5,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 82.37,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 82.05,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "finance",
+      "method": "measured",
+      "usedFallback": true,
+      "considered": 58,
+      "weights": {
+        "lb_data": 0.3,
+        "lb_math": 0.3
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 96.55,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 96.55,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 94.83,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 93.1,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "openai-gpt-6-sol",
+          "name": "GPT-6 Sol",
+          "score": 93.1,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 89.66,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 89.66,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 85.34,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-5.6-terra",
+          "name": "GPT-5.6 Terra",
+          "score": 77.59,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "health",
+      "method": "measured",
+      "usedFallback": true,
+      "considered": 58,
+      "weights": {
+        "lb_reasoning": 0.35,
+        "lb_language": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 97.41,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 97.26,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 94.59,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 91.93,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 90.99,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 90.05,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 85.97,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 85.82,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 81.58,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 80.64,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "trivia",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_reasoning": 0.3,
+        "lb_data": 0.15,
+        "lb_language": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 97.84,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 97.41,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 93.1,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 91.81,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 90.09,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 87.07,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 84.91,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 82.76,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 79.74,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-5.6-terra",
+          "name": "GPT-5.6 Terra",
+          "score": 79.74,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "academia",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_reasoning": 0.25,
+        "lb_math": 0.2,
+        "lb_if": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 94.83,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 92.96,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 91.24,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 86.49,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 84.77,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 84.63,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 83.05,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "openai-gpt-5.5",
+          "name": "GPT-5.5",
+          "score": 76.72,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 74.71,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 74.57,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "arabic",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "armenian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "awadhi",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "belarusian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "bengali",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "bosnian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "bulgarian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "burmese",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "cantonese",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "catalan",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "chinese (simplified)",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "chinese (traditional)",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "croatian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "czech",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "danish",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "dutch",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "english",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "estonian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "finnish",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "french",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "galician",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "german",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "greek",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "hebrew",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "hindi",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "hungarian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "icelandic",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "indonesian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "italian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "japanese",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "kannada",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "korean",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "lao",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "limburgish",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "lithuanian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "lombard",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "malay",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "maltese",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "nepali",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "norwegian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "persian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "polish",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "portuguese",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "punjabi",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "romanian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "russian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "serbian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "slovak",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "slovenian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "spanish",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "swedish",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "tagalog",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "thai",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "tosk albanian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "turkish",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "ukrainian",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "vietnamese",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "welsh",
+      "method": "multilingual-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_language": 0.3,
+        "lb_if": 0.2
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 96.38,
+          "coverage": 1
+        },
+        {
+          "position": 2,
+          "slug": "google-gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "score": 93.97,
+          "coverage": 1
+        },
+        {
+          "position": 3,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 91.9,
+          "coverage": 1
+        },
+        {
+          "position": 4,
+          "slug": "openai-gpt-6.1-sol",
+          "name": "GPT-6.1 Sol",
+          "score": 91.21,
+          "coverage": 1
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 88.79,
+          "coverage": 1
+        },
+        {
+          "position": 6,
+          "slug": "google-gemini-3.7-flash",
+          "name": "Gemini 3.7 Flash",
+          "score": 88.1,
+          "coverage": 1
+        },
+        {
+          "position": 7,
+          "slug": "google-gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "score": 86.38,
+          "coverage": 1
+        },
+        {
+          "position": 8,
+          "slug": "google-gemini-3.5-flash",
+          "name": "Gemini 3.5 Flash",
+          "score": 82.24,
+          "coverage": 1
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 81.9,
+          "coverage": 1
+        },
+        {
+          "position": 10,
+          "slug": "google-gemini-3.6-flash",
+          "name": "Gemini 3.6 Flash",
+          "score": 79.83,
+          "coverage": 1
+        }
+      ]
+    },
+    {
+      "type": "python",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_python": 0.5,
+        "lb_agentic_coding": 0.2,
+        "aider_polyglot": 0.2,
+        "lb_coding": 0.1
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 95.47,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 93.64,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 93.21,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 93,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.15,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 86.31,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "qwen-qwen3.8-27b",
+          "name": "Qwen3.8 27B",
+          "score": 84.05,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4-flash-vision-exp",
+          "name": "DeepSeek V4 Flash Vision Exp",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 81.79,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "anthropic-claude-sonnet-5",
+          "name": "Claude Sonnet 5",
+          "score": 77.37,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "javascript",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_javascript": 0.5,
+        "lb_agentic_coding": 0.2,
+        "aider_polyglot": 0.2,
+        "lb_coding": 0.1
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.95,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 94.94,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 91.59,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 90.41,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 86.75,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.1",
+          "name": "Muse Spark 1.1",
+          "score": 82.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "z-ai-glm-5.3",
+          "name": "GLM 5.3",
+          "score": 81.03,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "z-ai-glm-5.3-free",
+          "name": "GLM 5.3 (free)",
+          "score": 81.03,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 78.99,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "meta-muse-spark-1.2",
+          "name": "Muse Spark 1.2",
+          "score": 76.94,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "typescript",
+      "method": "measured",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_typescript": 0.5,
+        "lb_agentic_coding": 0.2,
+        "aider_polyglot": 0.2,
+        "lb_coding": 0.1
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 98.49,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.69,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 93.32,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 92.03,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.69,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 86.85,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 85.67,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4-flash-vision-exp",
+          "name": "DeepSeek V4 Flash Vision Exp",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "anthropic-claude-sonnet-5",
+          "name": "Claude Sonnet 5",
+          "score": 80.06,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "z-ai-glm-5.3",
+          "name": "GLM 5.3",
+          "score": 78.88,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "java",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "ruby",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "c",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "c++",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "c#",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "go",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "rust",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "sql",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "perl",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "visual basic",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "fortran",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "matlab",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "swift",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    },
+    {
+      "type": "lua",
+      "method": "coding-proxy",
+      "usedFallback": false,
+      "considered": 58,
+      "weights": {
+        "lb_agentic_coding": 0.35,
+        "lb_coding": 0.3,
+        "aider_polyglot": 0.2,
+        "lb_reasoning": 0.15
+      },
+      "top": [
+        {
+          "position": 1,
+          "slug": "anthropic-claude-opus-5.5",
+          "name": "Claude Opus 5.5",
+          "score": 97.09,
+          "coverage": 0.8
+        },
+        {
+          "position": 2,
+          "slug": "anthropic-claude-fable-5.1",
+          "name": "Claude Fable 5.1",
+          "score": 95.37,
+          "coverage": 0.8
+        },
+        {
+          "position": 3,
+          "slug": "anthropic-claude-fable-5",
+          "name": "Claude Fable 5",
+          "score": 88.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 4,
+          "slug": "anthropic-claude-opus-5",
+          "name": "Claude Opus 5",
+          "score": 87.5,
+          "coverage": 0.8
+        },
+        {
+          "position": 5,
+          "slug": "moonshotai-kimi-k3",
+          "name": "Kimi K3",
+          "score": 84.54,
+          "coverage": 0.8
+        },
+        {
+          "position": 6,
+          "slug": "meta-muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "score": 83.08,
+          "coverage": 0.8
+        },
+        {
+          "position": 7,
+          "slug": "anthropic-claude-sonnet-5.5",
+          "name": "Claude Sonnet 5.5",
+          "score": 82.44,
+          "coverage": 0.8
+        },
+        {
+          "position": 8,
+          "slug": "deepseek-deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "score": 80.39,
+          "coverage": 0.8
+        },
+        {
+          "position": 9,
+          "slug": "openai-gpt-5.6-sol",
+          "name": "GPT-5.6 Sol",
+          "score": 79.42,
+          "coverage": 0.8
+        },
+        {
+          "position": 10,
+          "slug": "openai-gpt-6-astra",
+          "name": "GPT-6 Astra",
+          "score": 77.8,
+          "coverage": 0.8
+        }
+      ]
+    }
+  ]
+}

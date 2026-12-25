@@ -67,6 +67,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
       lastModified: lastUpadted,
     },
+    {
+      url: `${siteURL}/methodology`,
+      priority: 0.8,
+      lastModified: lastUpadted,
+    },
     ...leaderboards.map((category) => ({
       url: `${siteURL}/leaderboards/${category}`,
       priority: 1,

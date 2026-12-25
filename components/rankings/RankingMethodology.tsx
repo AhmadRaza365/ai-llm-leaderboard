@@ -8,20 +8,20 @@ import SectionShell from "@/components/shared/SectionShell"
  */
 const METHODOLOGY = [
   {
-    title: "One directory behind every board",
-    body: "Model names, providers, release dates and context windows all come from the same model directory, so a model looks identical on every board it appears on.",
+    title: "Ranked on measurements, not popularity",
+    body: "Every position comes from published benchmark results: Artificial Analysis indices, LiveBench suites and the Aider polyglot leaderboard. How many tokens a model serves has no effect on its rank.",
   },
   {
-    title: "Positions, not opinions",
-    body: "Each board is ordered from position 1 downwards. Rank 1 is the top pick for that category, and the same ordering is used everywhere, so a rank means the same thing whichever board you open.",
+    title: "One score, one meaning",
+    body: "Each benchmark is converted to a percentile across every measured model, then weighted per board. The score shown next to a model is that weighted percentile: 100 is the best measured model on the board, 0 the weakest.",
+  },
+  {
+    title: "Thin data does not win",
+    body: "A model must have at least half of a board's benchmark set to appear on it. When a board's dedicated benchmark is unavailable the page says so instead of ranking on a substitute and calling it the real thing.",
   },
   {
     title: "Freshness you can verify",
-    body: "Every board shows when its ranking was last recalculated. That date comes from the ranking data itself, not from when the page was built or deployed.",
-  },
-  {
-    title: "Corrections reach a human",
-    body: "If a model is missing or a position looks wrong, the contact form goes straight to us. We fix the data rather than quietly reordering the list.",
+    body: "The pipeline rebuilds every board from source data every day. The date on each board comes from the ranking itself, not from when the page was built, and each run stores a snapshot you can diff against the last.",
   },
 ]
 
@@ -54,6 +54,41 @@ export default function RankingMethodology({
       </dl>
 
       <p className="mt-8 text-sm text-muted-foreground">
+        Benchmark data from{" "}
+        <Link
+          href="https://artificialanalysis.ai/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary hover:underline"
+        >
+          Artificial Analysis
+        </Link>
+        ,{" "}
+        <Link
+          href="https://livebench.ai"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary hover:underline"
+        >
+          LiveBench
+        </Link>{" "}
+        and{" "}
+        <Link
+          href="https://aider.chat/docs/leaderboards/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-primary hover:underline"
+        >
+          Aider
+        </Link>
+        . Full weights, coverage rules and their history are on the{" "}
+        <Link href="/methodology" className="text-primary hover:underline">
+          methodology page
+        </Link>
+        , and every ranking stores the weights it used.
+      </p>
+
+      <p className="mt-3 text-sm text-muted-foreground">
         Spotted something that does not look right?{" "}
         <Link href="/contact" className="text-primary hover:underline">
           Tell us about it

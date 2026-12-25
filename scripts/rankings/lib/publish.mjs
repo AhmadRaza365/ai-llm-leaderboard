@@ -1,0 +1,165 @@
+/**
+ * Writes the computed boards into MongoDB.
+ *
+ * Two collections are touched, both of which the site already reads:
+ *   llmmodels  — the model directory (identity, context, pricing, description)
+ *   rankings   — one document per board `type`, which is what
+ *                `getRankingsByKeyword()` looks up
+ *
+ * The site orders by `createdAt` and reads `ranks.model`, so the upsert keeps a
+ * single live document per board and stamps `lastUpdated` from the run, which is
+ * the date the page renders as "Last updated".
+ */
+import { MongoClient, ObjectId } from "mongodb"
+
+const MODELS = "llmmodels"
+const RANKINGS = "rankings"
+
+export const slugToKey = (value) => (value ?? "").toString().trim().toLowerCase()
+
+const toDate = (value) => (value instanceof Date ? value : value ? new Date(value) : null)
+
+export function connect(uri, dbName) {
+  const client = new MongoClient(uri, { serverSelectionTimeoutMS: 15_000 })
+  return client.connect().then((connected) => ({ client: connected, db: connected.db(dbName) }))
+}
+
+/**
+ * Model identity resolution. A model that already exists in the directory is
+ * reused, never duplicated: slug first, then name+author, then a new document.
+ */
+async function indexExistingModels(db) {
+  const existing = await db.collection(MODELS).find({}, { projection: { name: 1, slug: 1, author: 1 } }).toArray()
+
+  const bySlug = new Map()
+  const byNameAuthor = new Map()
+
+  for (const model of existing) {
+    if (model.slug) bySlug.set(String(model.slug).toLowerCase(), model)
+    if (model.name && model.author) byNameAuthor.set(`${slugToKey(model.name)}|${slugToKey(model.author)}`, model)
+  }
+
+  return { bySlug, byNameAuthor }
+}
+
+export async function publishModels(db, models) {
+  const { bySlug, byNameAuthor } = await indexExistingModels(db)
+
+  let inserted = 0
+  let updated = 0
+  const ids = new Map()
+
+  for (const model of models) {
+    const document = {
+      name: model.name,
+      slug: model.slug,
+      author: model.author,
+      authorDisplayName: model.authorDisplayName,
+      contextLength: model.contextLength,
+      description: model.description,
+      releaseDate: toDate(model.releaseDate) ?? new Date(),
+      image: model.image ?? undefined,
+      inputModalities: model.inputModalities,
+      outputModalities: model.outputModalities,
+      pricing: {
+        promptPerToken: model.promptPrice,
+        completionPerToken: model.completionPrice,
+      },
+      sources: {
+        openrouter: model.externalId,
+        artificialanalysis: model.provenance?.artificialanalysis?.id ?? null,
+        livebench: model.provenance?.livebench?.id ?? null,
+        aider: model.provenance?.aider?.id ?? null,
+      },
+      scores: model.signals,
+      updatedAt: new Date(),
+    }
+
+    const match =
+      bySlug.get(String(model.slug).toLowerCase()) ??
+      byNameAuthor.get(`${slugToKey(model.name)}|${slugToKey(model.author)}`)
+
+    if (match) {
+      // `image` is owned by the CDN upload flow: never clear it from here.
+      delete document.image
+
+      await db.collection(MODELS).updateOne({ _id: match._id }, { $set: document })
+      ids.set(model.externalId, match._id)
+      updated += 1
+    } else {
+      const result = await db.collection(MODELS).insertOne({
+        ...document,
+        createdAt: new Date(),
+      })
+      ids.set(model.externalId, result.insertedId)
+      inserted += 1
+    }
+  }
+
+  return { ids, inserted, updated }
+}
+
+export async function publishRankings(db, boards, ids, { source }) {
+  let written = 0
+  let skipped = 0
+
+  for (const board of boards) {
+    const ranks = []
+
+    for (const entry of board.entries) {
+      const modelId = ids.get(entry.model.externalId)
+      if (!modelId) {
+        skipped += 1
+        continue
+      }
+
+      ranks.push({
+        position: ranks.length + 1,
+        model: modelId instanceof ObjectId ? modelId : new ObjectId(modelId),
+        score: entry.score,
+        coverage: entry.coverage,
+        signals: entry.signals,
+      })
+    }
+
+    // A board with no rankable models is a source outage, not a result: keep
+    // yesterday's document rather than publishing an empty page.
+    if (ranks.length === 0) continue
+
+    await db.collection(RANKINGS).updateOne(
+      { type: board.type },
+      {
+        $set: {
+          name: board.name,
+          type: board.type,
+          description: board.description,
+          lastUpdated: board.lastUpdated,
+          ranks,
+          source,
+          methodology: {
+            weights: Object.fromEntries(board.weights),
+            usedFallback: board.usedFallback,
+            coverage: board.designCoverage,
+            method: board.method,
+            modelsConsidered: board.considered,
+          },
+        },
+        $setOnInsert: { createdAt: board.lastUpdated },
+      },
+      { upsert: true }
+    )
+
+    written += 1
+  }
+
+  return { written, skipped }
+}
+
+/**
+ * Boards that used to be published and are not produced by this run.
+ * Reported, not deleted: a source being down should not silently remove a page.
+ */
+export async function staleBoards(db, producedTypes) {
+  const published = await db.collection(RANKINGS).distinct("type")
+  return published.filter((type) => !producedTypes.includes(type))
+}

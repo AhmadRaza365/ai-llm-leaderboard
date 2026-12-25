@@ -1,0 +1,4 @@
+{
+  "$comment": "Published per-language benchmark results, keyed by OpenRouter model id. Empty by default: every language board falls back to the documented multilingual composite and is labelled 'multilingual-proxy' until real scores are added here. Add a language only with a citable source.",
+  "languages": {}
+}

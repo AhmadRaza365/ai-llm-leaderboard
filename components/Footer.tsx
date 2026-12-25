@@ -96,6 +96,10 @@ const footerSections = [
         href: "terms-of-service",
       },
       {
+        title: "Ranking Methodology",
+        href: "/methodology",
+      },
+      {
         title: "Sitemap",
         href: "sitemap.xml",
       },
@@ -155,6 +159,47 @@ const Footer = () => {
                   {SITE_DATA.name}
                 </Link>
                 . All rights reserved.
+              </span>
+              {/* Benchmark attribution. Artificial Analysis's terms require a
+                  visible credit wherever their data is displayed. */}
+              <span className="text-center text-xs text-muted-foreground sm:text-start">
+                Benchmark data:{" "}
+                <Link
+                  href="https://artificialanalysis.ai/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground hover:underline"
+                >
+                  Artificial Analysis
+                </Link>
+                ,{" "}
+                <Link
+                  href="https://livebench.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground hover:underline"
+                >
+                  LiveBench
+                </Link>
+                ,{" "}
+                <Link
+                  href="https://aider.chat/docs/leaderboards/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground hover:underline"
+                >
+                  Aider
+                </Link>
+                . Model catalogue:{" "}
+                <Link
+                  href="https://openrouter.ai/models"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-foreground hover:underline"
+                >
+                  OpenRouter
+                </Link>
+                .
               </span>
               <span className="text-muted-foreground">
                 Designed and developed by{" "}

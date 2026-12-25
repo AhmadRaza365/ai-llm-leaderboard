@@ -1,0 +1,105 @@
+name: Refresh rankings
+
+# Every leaderboard on the site is rebuilt from measured benchmark performance.
+# The pipeline lives in scripts/rankings and is documented in
+# docs/ranking-methodology.md; this workflow is only the schedule and the wiring.
+
+on:
+  schedule:
+    # 03:20 UTC — before the European morning, after the sources have published
+    # their daily refresh. Times drift on GitHub's queue, which is fine: the
+    # boards carry the date they were recomputed.
+    - cron: "20 3 * * *"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "How many models to publish per board"
+        required: false
+        default: "25"
+      dry_run:
+        description: "Compute and print without writing to MongoDB"
+        type: boolean
+        default: false
+
+concurrency:
+  group: refresh-rankings
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm run rankings:test
+
+      # Without the database credentials there is nothing to publish to. Say so
+      # loudly instead of failing on a confusing connection error every night.
+      - name: Check configuration
+        id: config
+        env:
+          MONGO_URI: ${{ secrets.NEXT_MONGO_URI }}
+        run: |
+          if [ -z "$MONGO_URI" ]; then
+            echo "::warning::NEXT_MONGO_URI secret is not set — skipping the refresh."
+            echo "configured=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "configured=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Refresh rankings
+        if: steps.config.outputs.configured == 'true'
+        env:
+          NEXT_MONGO_URI: ${{ secrets.NEXT_MONGO_URI }}
+          NEXT_MONGO_DB_NAME: ${{ secrets.NEXT_MONGO_DB_NAME }}
+          # Optional: without a key the professional boards use their documented
+          # fallback weights and say so on the page.
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            node scripts/rankings/refresh.mjs --dry-run --limit=${{ github.event.inputs.limit || 25 }}
+          else
+            node scripts/rankings/refresh.mjs --limit=${{ github.event.inputs.limit || 25 }}
+          fi
+
+      # The snapshot is the audit trail: what each board looked like on this day,
+      # and which sources produced it.
+      - name: Commit the daily snapshot
+        if: steps.config.outputs.configured == 'true' && github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "AhmadRaza365"
+          git config user.email "ahmadraza365pro@gmail.com"
+          git add data/rankings-history
+          if git diff --cached --quiet; then
+            echo "No ranking change: nothing to commit."
+          else
+            git commit -m "chore(rankings): daily refresh $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Notify Slack
+        if: always() && steps.config.outputs.configured == 'true'
+        env:
+          WEBHOOK: ${{ secrets.NEXT_SLACK_WEBHOOK_URL }}
+          STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$WEBHOOK" ]; then
+            echo "No Slack webhook configured."
+            exit 0
+          fi
+          curl -sS -X POST -H 'Content-Type: application/json' \
+            -d "{\"text\":\"Leaderboard refresh: $STATUS — https://ai-llm-leaderboard.com/leaderboards/programming\"}" \
+            "$WEBHOOK"

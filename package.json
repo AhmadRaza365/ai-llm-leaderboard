@@ -9,7 +9,10 @@
     "start": "next start",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
-    "typecheck": "next typegen && tsc --noEmit"
+    "typecheck": "next typegen && tsc --noEmit",
+    "rankings:refresh": "node scripts/rankings/refresh.mjs",
+    "rankings:dry": "node scripts/rankings/refresh.mjs --dry-run",
+    "rankings:test": "node --test scripts/rankings/test/"
   },
   "dependencies": {
     "@base-ui/react": "^1.4.0",
