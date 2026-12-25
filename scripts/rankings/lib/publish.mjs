@@ -102,6 +102,7 @@ export async function publishModels(db, models) {
 export async function publishRankings(db, boards, ids, { source }) {
   let written = 0
   let skipped = 0
+  let duplicates = 0
 
   for (const board of boards) {
     const ranks = []
@@ -126,33 +127,47 @@ export async function publishRankings(db, boards, ids, { source }) {
     // yesterday's document rather than publishing an empty page.
     if (ranks.length === 0) continue
 
-    await db.collection(RANKINGS).updateOne(
-      { type: board.type },
-      {
-        $set: {
-          name: board.name,
-          type: board.type,
-          description: board.description,
-          lastUpdated: board.lastUpdated,
-          ranks,
-          source,
-          methodology: {
-            weights: Object.fromEntries(board.weights),
-            usedFallback: board.usedFallback,
-            coverage: board.designCoverage,
-            method: board.method,
-            modelsConsidered: board.considered,
-          },
-        },
-        $setOnInsert: { createdAt: board.lastUpdated },
+    const document = {
+      name: board.name,
+      type: board.type,
+      description: board.description,
+      lastUpdated: board.lastUpdated,
+      ranks,
+      source,
+      methodology: {
+        weights: Object.fromEntries(board.weights),
+        usedFallback: board.usedFallback,
+        coverage: board.designCoverage,
+        method: board.method,
+        modelsConsidered: board.considered,
       },
-      { upsert: true }
-    )
+    }
+
+    /**
+     * `getRankingsByKeyword()` reads the newest document per type
+     * (`.sort({ createdAt: -1 })`), and the collection accumulated several
+     * documents per type over the years. Updating an arbitrary one leaves the
+     * page reading a different, older document — which is exactly how a refresh
+     * can report success while 72 of 88 boards stay stale. So: update the
+     * document the site will actually read.
+     */
+    const existing = await db
+      .collection(RANKINGS)
+      .find({ type: board.type }, { projection: { _id: 1, createdAt: 1 } })
+      .sort({ createdAt: -1 })
+      .toArray()
+
+    if (existing.length === 0) {
+      await db.collection(RANKINGS).insertOne({ ...document, createdAt: board.lastUpdated })
+    } else {
+      await db.collection(RANKINGS).updateOne({ _id: existing[0]._id }, { $set: document })
+      duplicates += existing.length - 1
+    }
 
     written += 1
   }
 
-  return { written, skipped }
+  return { written, skipped, duplicates }
 }
 
 /**

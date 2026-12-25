@@ -300,6 +300,11 @@ async function main() {
 
     const rankingResult = await publishRankings(db, boards, modelResult.ids, { source })
     log(`[rankings] boards: ${rankingResult.written} written, ${rankingResult.skipped} rank entries skipped`)
+    if (rankingResult.duplicates > 0) {
+      log(
+        `[rankings] note: ${rankingResult.duplicates} superseded ranking documents per type were left in place (the site reads the newest)`
+      )
+    }
 
     const stale = await staleBoards(db, boards.map((board) => board.type))
     if (stale.length) log(`[rankings] not refreshed this run (left untouched): ${stale.join(", ")}`)
