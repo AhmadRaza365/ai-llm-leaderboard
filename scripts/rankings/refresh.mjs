@@ -122,8 +122,35 @@ async function main() {
   const livebench = bySource.livebench
   const aider = bySource.aider ?? []
 
+  // Two catalogue entries can normalise to the same slug, and `slug` is unique
+  // in the directory. Keep the first and say so, rather than letting the second
+  // collide at write time.
+  const bySlug = new Map()
+  const collisions = []
+
+  for (const model of registry) {
+    const existing = bySlug.get(model.slug)
+    if (existing) {
+      collisions.push(`${existing.externalId} / ${model.externalId}`)
+      continue
+    }
+    bySlug.set(model.slug, model)
+  }
+
+  const uniqueRegistry = [...bySlug.values()]
+
+  if (collisions.length) {
+    log(`[rankings] slug collisions dropped: ${collisions.join(", ")}`)
+  }
+
   const aliases = (await readJsonIfExists("data/model-aliases.json")) ?? {}
-  const { models, report } = joinSources({ registry, artificialanalysis, livebench, aider, aliases })
+  const { models, report } = joinSources({
+    registry: uniqueRegistry,
+    artificialanalysis,
+    livebench,
+    aider,
+    aliases,
+  })
 
   // Fold in published per-language scores where they exist.
   const languageExtras = await languageSignals()
@@ -304,7 +331,10 @@ async function main() {
 
   try {
     const modelResult = await publishModels(db, models)
-    log(`[rankings] models: ${modelResult.inserted} inserted, ${modelResult.updated} updated`)
+    log(
+      `[rankings] models: ${modelResult.inserted} inserted, ${modelResult.updated} updated` +
+        (modelResult.adopted ? `, ${modelResult.adopted} adopted by slug` : "")
+    )
 
     const rankingResult = await publishRankings(db, boards, modelResult.ids, { source })
     log(`[rankings] boards: ${rankingResult.written} written, ${rankingResult.skipped} rank entries skipped`)

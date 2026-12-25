@@ -65,6 +65,7 @@ export async function publishModels(db, models) {
 
   let inserted = 0
   let updated = 0
+  let adopted = 0
   const ids = new Map()
 
   for (const model of models) {
@@ -107,16 +108,36 @@ export async function publishModels(db, models) {
       ids.set(model.externalId, match._id)
       updated += 1
     } else {
-      const result = await db.collection(MODELS).insertOne({
-        ...document,
-        createdAt: new Date(),
-      })
-      ids.set(model.externalId, result.insertedId)
-      inserted += 1
+      try {
+        const result = await db.collection(MODELS).insertOne({
+          ...document,
+          createdAt: new Date(),
+        })
+        ids.set(model.externalId, result.insertedId)
+        inserted += 1
+      } catch (error) {
+        /**
+         * `slug` carries a unique index, and two catalogue entries can normalise
+         * to the same slug ("step-3.7-flash" and "step-3.7_flash"). The record
+         * with that slug is the same model, so adopt it instead of failing the
+         * whole refresh — a duplicate-key error used to abort the run after the
+         * models had been written but before any ranking was published.
+         */
+        if (error?.code !== 11000) throw error
+
+        const existing = await db.collection(MODELS).findOne({ slug: document.slug })
+        if (!existing) throw error
+
+        delete document.image
+        await db.collection(MODELS).updateOne({ _id: existing._id }, { $set: document })
+        ids.set(model.externalId, existing._id)
+        updated += 1
+        adopted += 1
+      }
     }
   }
 
-  return { ids, inserted, updated }
+  return { ids, inserted, updated, adopted }
 }
 
 export async function publishRankings(db, boards, ids, { source }) {
