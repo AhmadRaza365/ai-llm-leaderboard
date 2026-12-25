@@ -11,6 +11,7 @@
  * the date the page renders as "Last updated".
  */
 import { MongoClient, ObjectId } from "mongodb"
+import { strictKey } from "./text.mjs"
 
 const MODELS = "llmmodels"
 const RANKINGS = "rankings"
@@ -26,24 +27,41 @@ export function connect(uri, dbName) {
 
 /**
  * Model identity resolution. A model that already exists in the directory is
- * reused, never duplicated: slug first, then name+author, then a new document.
+ * reused, never duplicated.
+ *
+ * The directory was populated by an earlier scraper whose names and slugs do
+ * not match OpenRouter's ("Anthropic: Claude Opus 4.6" vs "Claude Opus 4.6",
+ * "anthropic-claude-opus-4-6" vs "anthropic-claude-opus-4.6"), so exact string
+ * matching inserted a second copy of 481 models. Keys are normalised through
+ * coreKey() for the same reason the benchmark joins are.
  */
 async function indexExistingModels(db) {
   const existing = await db.collection(MODELS).find({}, { projection: { name: 1, slug: 1, author: 1 } }).toArray()
 
-  const bySlug = new Map()
-  const byNameAuthor = new Map()
+  const byKey = new Map()
 
-  for (const model of existing) {
-    if (model.slug) bySlug.set(String(model.slug).toLowerCase(), model)
-    if (model.name && model.author) byNameAuthor.set(`${slugToKey(model.name)}|${slugToKey(model.author)}`, model)
+  const add = (key, model) => {
+    if (!key) return
+    const current = byKey.get(key)
+    // Keep the oldest document when a model is already duplicated, so repeated
+    // runs converge on the same record instead of flip-flopping.
+    if (!current || (model.createdAt && current.createdAt && model.createdAt < current.createdAt)) {
+      byKey.set(key, model)
+    }
   }
 
-  return { bySlug, byNameAuthor }
+  for (const model of existing) {
+    const author = slugToKey(model.author)
+    if (model.name) add(`${strictKey(model.name)}|${author}`, model)
+    if (model.slug) add(`${strictKey(model.slug)}|${author}`, model)
+    if (model.slug) add(slugToKey(model.slug), model)
+  }
+
+  return { byKey }
 }
 
 export async function publishModels(db, models) {
-  const { bySlug, byNameAuthor } = await indexExistingModels(db)
+  const { byKey } = await indexExistingModels(db)
 
   let inserted = 0
   let updated = 0
@@ -75,9 +93,11 @@ export async function publishModels(db, models) {
       updatedAt: new Date(),
     }
 
+    const author = slugToKey(model.author)
     const match =
-      bySlug.get(String(model.slug).toLowerCase()) ??
-      byNameAuthor.get(`${slugToKey(model.name)}|${slugToKey(model.author)}`)
+      byKey.get(`${strictKey(model.name)}|${author}`) ??
+      byKey.get(`${strictKey(model.slug)}|${author}`) ??
+      byKey.get(slugToKey(model.slug))
 
     if (match) {
       // `image` is owned by the CDN upload flow: never clear it from here.
@@ -145,15 +165,18 @@ export async function publishRankings(db, boards, ids, { source }) {
 
     /**
      * `getRankingsByKeyword()` reads the newest document per type
-     * (`.sort({ createdAt: -1 })`), and the collection accumulated several
-     * documents per type over the years. Updating an arbitrary one leaves the
-     * page reading a different, older document — which is exactly how a refresh
-     * can report success while 72 of 88 boards stay stale. So: update the
-     * document the site will actually read.
+     * (`.sort({ createdAt: -1 })`) with a case-insensitive match, and the
+     * collection accumulated several documents per type over the years — some
+     * stored as "Python", some as "python". Updating an arbitrary one leaves the
+     * page reading a different, older document, which is exactly how a refresh
+     * can report success while most boards stay stale. So: update the document
+     * the site will actually read.
      */
+    const typePattern = new RegExp(`^${board.type.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`, "i")
+
     const existing = await db
       .collection(RANKINGS)
-      .find({ type: board.type }, { projection: { _id: 1, createdAt: 1 } })
+      .find({ type: typePattern }, { projection: { _id: 1, createdAt: 1 } })
       .sort({ createdAt: -1 })
       .toArray()
 

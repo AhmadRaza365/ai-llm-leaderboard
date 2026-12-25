@@ -118,6 +118,27 @@ export function coreKey(name) {
 /** Leading family token, used to stop "opus" from matching "sonnet". */
 export const familyOf = (key) => key.split("-")[0] ?? ""
 
+/**
+ * Conservative identity key: vendor prefix and punctuation removed, everything
+ * else kept.
+ *
+ * `coreKey()` is deliberately aggressive — it drops "free", "preview", "batch"
+ * and dates so benchmark rows can be joined to catalogue entries. That is wrong
+ * for deciding whether two *catalogue* documents are the same model: "GLM 5.3
+ * (free)" and "GLM 5.3" are two different endpoints and must not be merged.
+ */
+export function strictKey(name) {
+  if (!name) return ""
+
+  return lower(name)
+    .replace(/^[a-z0-9 ._-]+[:\/]/, " ")
+    // Symbols that distinguish models must survive: "Command A" and
+    // "Command A+" are different models, and so are C++ and C.
+    .replace(/\+/g, "plus")
+    .replace(/#/g, "sharp")
+    .replace(/[^a-z0-9]+/g, "")
+}
+
 export function levenshtein(a, b) {
   if (a === b) return 0
   if (!a.length) return b.length

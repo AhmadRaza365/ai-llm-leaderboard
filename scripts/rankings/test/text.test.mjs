@@ -1,7 +1,7 @@
 import test from "node:test"
 import assert from "node:assert/strict"
 
-import { coreKey, familyOf, normalizeVendor, parseBoardsFile, similarity } from "../lib/text.mjs"
+import { coreKey, familyOf, normalizeVendor, parseBoardsFile, similarity, strictKey } from "../lib/text.mjs"
 
 test("coreKey strips vendor, dates and deployment flavours", () => {
   const cases = [
@@ -34,6 +34,16 @@ test("vendor aliases collapse spellings of the same lab", () => {
   assert.equal(normalizeVendor("x-ai"), "xai")
   assert.equal(normalizeVendor("z-ai"), "zai")
   assert.equal(normalizeVendor("meta-llama"), "meta")
+})
+
+test("strictKey keeps variants apart that coreKey merges", () => {
+  // coreKey() drops "free"/"batch" so benchmark rows can be joined; identity
+  // must not, or the dedupe tool would delete a real endpoint.
+  assert.equal(strictKey("Anthropic: Claude Opus 4.6"), strictKey("Claude Opus 4.6"))
+  assert.notEqual(strictKey("GLM 5.3 (free)"), strictKey("GLM 5.3"))
+  assert.notEqual(strictKey("Claude Opus 5.6 (batch)"), strictKey("Claude Opus 5.6"))
+  assert.notEqual(strictKey("Command A+"), strictKey("Command A"))
+  assert.equal(coreKey("GLM 5.3 (free)"), coreKey("GLM 5.3"))
 })
 
 test("board parsing reads every declared board from Categories.ts", async () => {

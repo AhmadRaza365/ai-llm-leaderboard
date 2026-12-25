@@ -273,10 +273,18 @@ async function main() {
   }
 
   const historyDir = path.join(ROOT, "data/rankings-history")
-  await mkdir(historyDir, { recursive: true })
   const historyFile = path.join(historyDir, `${lastUpdated.toISOString().slice(0, 10)}.json`)
-  await writeFile(historyFile, `${JSON.stringify(snapshot, null, 2)}\n`)
-  log(`[rankings] snapshot -> ${path.relative(ROOT, historyFile)}`)
+
+  // A partial run (`--only=`) must not overwrite the day's full snapshot: the
+  // snapshot is the audit trail for the whole site, and a one-board file would
+  // silently replace it.
+  if (only) {
+    log(`[rankings] partial run (--only): snapshot not written to ${path.relative(ROOT, historyFile)}`)
+  } else {
+    await mkdir(historyDir, { recursive: true })
+    await writeFile(historyFile, `${JSON.stringify(snapshot, null, 2)}\n`)
+    log(`[rankings] snapshot -> ${path.relative(ROOT, historyFile)}`)
+  }
 
   if (dryRun) {
     log("[rankings] dry run: nothing written to MongoDB")
