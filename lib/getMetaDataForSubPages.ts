@@ -1177,14 +1177,14 @@ const buildFallbackMeta = (canonicalSlug: string) => {
   return {
     meta: {
       title: `Best LLMs for ${name} 2026 | AI Model Rankings`,
-      description: `Real-time ranking of the best LLMs for ${name}. Compare the top AI models with transparent benchmarks and community votes, updated daily.`,
+      description: `The best LLMs for ${name} in 2026, ranked on measured benchmark performance. See which models lead, the score behind each position, and how the board was built. Rebuilt daily.`,
       metaImage: {
         heading: `Best LLMs for ${name}`,
         subHeading: "Real-time Rankings 2026",
       },
     },
     heading: `Best LLMs for ${name}`,
-    description: `Discover the best AI models for ${name}, ranked in real time.`,
+    description: `Discover the best AI models for ${name}, ranked on published benchmark results.`,
   }
 }
 

@@ -41,6 +41,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   return {
     title: title,
+    // Without this the page inherits the site-wide description from the root
+    // layout, so all 92 boards shipped one identical <meta name="description">.
+    // Google then had nothing board-specific to show, which is why boards
+    // ranking at position 5-9 were earning under 1% CTR.
+    description: description,
     robots: "index, follow",
     // Every spelling of a board points search engines at the one canonical URL.
     alternates: {
